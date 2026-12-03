@@ -58,6 +58,13 @@ const nextConfig: NextConfig = {
     fallback: [],
   }),
   redirects: async () => [
+    // Redirect any *.vercel.app host (aliases/previews) permanently to canonical domain
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+      destination: "https://calculationhubs.com/:path*",
+      permanent: true,
+    },
     // Suppress legacy oversized root PNGs (deleted from repo; redirect to optimised /images/ versions)
     {
       source: "/CalculationHub_Logo_Full.png",
@@ -176,6 +183,16 @@ const nextConfig: NextConfig = {
         {
           key: "Cache-Control",
           value: "public, max-age=86400, stale-while-revalidate=86400",
+        },
+      ],
+    },
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+      headers: [
+        {
+          key: "X-Robots-Tag",
+          value: "noindex, nofollow",
         },
       ],
     },
