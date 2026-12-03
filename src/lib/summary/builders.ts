@@ -392,6 +392,8 @@ export function buildGstSummaryData({
     ? formatRupees(result.baseAmount, { showPaisaIfDecimal: true })
     : formatRupees(result.gstAmount, { showPaisaIfDecimal: true });
 
+  const hasFurtherTax = result.furtherTaxApplied;
+
   const keyValues: Array<{ label: string; value: string }> = [
     {
       label: isRoman ? "Net Bunyadi Raqam" : "Net Base Amount",
@@ -401,6 +403,14 @@ export function buildGstSummaryData({
       label: isRoman ? "GST Raqam" : "GST Amount",
       value: formatRupees(result.gstAmount, { showPaisaIfDecimal: true }),
     },
+    ...(hasFurtherTax
+      ? [
+          {
+            label: "Further Tax (4%)",
+            value: formatRupees(result.furtherTaxAmount, { showPaisaIfDecimal: true }),
+          },
+        ]
+      : []),
     {
       label: isRoman ? "Kul Bill Raqam" : "Total Invoice Amount",
       value: formatRupees(result.totalAmount, { showPaisaIfDecimal: true }),
@@ -416,19 +426,45 @@ export function buildGstSummaryData({
       label: `GST (${result.ratePercentage})`,
       value: formatRupees(result.gstAmount, { showPaisaIfDecimal: true }),
     },
+    ...(hasFurtherTax
+      ? [
+          {
+            label: "Further Tax (4%)",
+            value: formatRupees(result.furtherTaxAmount, { showPaisaIfDecimal: true }),
+          },
+        ]
+      : []),
     {
       label: isRoman ? "Kul Bill" : "Total Invoice",
       value: formatRupees(result.totalAmount, { showPaisaIfDecimal: true }),
     },
   ];
 
-  const formula = mode === "add"
+  const furtherFormatted = formatRupees(result.furtherTaxAmount, { showPaisaIfDecimal: true });
+
+  const formula = hasFurtherTax
+    ? mode === "add"
+      ? `${formattedInputAmount} + (${formattedInputAmount} × ${ratePercent}%) + (${formattedInputAmount} × 4%) = ${formatRupees(result.totalAmount, { showPaisaIfDecimal: true })}`
+      : mode === "remove"
+      ? `${formattedInputAmount} ÷ (1 + ${ratePercent}% + 4%) = ${formatRupees(result.baseAmount, { showPaisaIfDecimal: true })} (GST: ${formatRupees(result.gstAmount, { showPaisaIfDecimal: true })}, Further Tax: ${furtherFormatted})`
+      : `${formattedInputAmount} (${ratePercent}% GST) + Further Tax (4%): ${furtherFormatted}`
+    : mode === "add"
     ? `${formattedInputAmount} + (${formattedInputAmount} × ${ratePercent}%) = ${formatRupees(result.totalAmount, { showPaisaIfDecimal: true })}`
     : mode === "remove"
     ? `${formattedInputAmount} ÷ (1 + ${ratePercent}%) = ${formatRupees(result.baseAmount, { showPaisaIfDecimal: true })} (GST: ${formatRupees(result.gstAmount, { showPaisaIfDecimal: true })})`
     : `${formattedInputAmount} × ${ratePercent}% = ${formatRupees(result.gstAmount, { showPaisaIfDecimal: true })}`;
 
-  const explanation = isRoman
+  const explanation = hasFurtherTax
+    ? isRoman
+      ? `Aapka GST Sales Tax Act 1990 ke mutabiq ${ratePercent}% aur unregistered buyer ke liye 4% further tax (s.3(1A)) par nikala gaya hai. Bunyadi raqam ${formatRupees(
+          result.baseAmount,
+          { showPaisaIfDecimal: true }
+        )} par GST ${formatRupees(result.gstAmount, { showPaisaIfDecimal: true })} aur further tax ${furtherFormatted} banta hai.`
+      : `Your GST is computed under the Sales Tax Act 1990 at ${ratePercent}% plus 4% further tax under s.3(1A) for an unregistered/non-active buyer. On a base value of ${formatRupees(
+          result.baseAmount,
+          { showPaisaIfDecimal: true }
+        )}, GST is ${formatRupees(result.gstAmount, { showPaisaIfDecimal: true })} and further tax is ${furtherFormatted}.`
+    : isRoman
     ? `Aapka GST Sales Tax Act 1990 ke mutabiq ${ratePercent}% sharah par nikala gaya hai. Bunyadi raqam ${formatRupees(
         result.baseAmount,
         { showPaisaIfDecimal: true }

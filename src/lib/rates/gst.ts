@@ -9,6 +9,7 @@ export const gstRates = {
   } as RatesMetadata,
   standardGoodsRate: 0.18, // 18%
   standardGoodsLabel: "18% Standard (Goods)",
+  furtherTaxRate: 0.04, // 4% unregistered / non-active buyer (Section 3(1A))
   provincialNotice: "Services rates are set by provinces (Punjab PRA, Sindh SRB, KP KPRA, Balochistan BRA) and change across service categories — confirm with the respective provincial revenue authority for your service.",
 };
 

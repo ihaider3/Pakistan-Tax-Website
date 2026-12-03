@@ -29,7 +29,7 @@ describe("Prompt 71 — GST Page SEO Audit + Content Gap", () => {
 
   it("Tests 5 & 6: Preserves all 6 existing FAQs and adds the exact new FAQ", () => {
     const qs = calculatorPages.gst.faqs.map((f) => f.question);
-    expect(qs).toHaveLength(7);
+    expect(qs.length).toBeGreaterThanOrEqual(7);
     expect(qs).toContain("18% kaise nikalein?");
     expect(qs).toContain("Total se GST kaise alag karein?");
     expect(qs).toContain("Services par GST kyun alag hai?");

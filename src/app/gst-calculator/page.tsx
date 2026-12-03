@@ -28,6 +28,7 @@ interface GstInputs {
   ratePreset: RatePreset;
   customRateRaw: string;
   customRateNum: number;
+  includeFurtherTax?: boolean;
 }
 
 export default function GstCalculatorPage() {
@@ -42,6 +43,7 @@ export default function GstCalculatorPage() {
   const [ratePreset, setRatePreset] = useState<RatePreset>("18");
   const [customRateRaw, setCustomRateRaw] = useState<string>("5");
   const [customRateNum, setCustomRateNum] = useState<number>(5);
+  const [includeFurtherTax, setIncludeFurtherTax] = useState<boolean>(false);
 
   const { history, recordCalculation, removeEntry, clearAll } =
     useCalculatorHistory<GstInputs>("gst");
@@ -54,6 +56,7 @@ export default function GstCalculatorPage() {
     setRatePreset("18");
     setCustomRateRaw("5");
     setCustomRateNum(5);
+    setIncludeFurtherTax(false);
   };
 
   const handleExample = () => {
@@ -62,6 +65,7 @@ export default function GstCalculatorPage() {
     setIsValid(true);
     setMode("add");
     setRatePreset("18");
+    setIncludeFurtherTax(false);
   };
 
   const handleRestore = (saved: GstInputs) => {
@@ -71,6 +75,7 @@ export default function GstCalculatorPage() {
     setCustomRateNum(saved.customRateNum);
     setAmountRaw(saved.amountRaw);
     setAmountNum(saved.amountNum);
+    setIncludeFurtherTax(Boolean(saved.includeFurtherTax));
     setIsValid(true);
   };
 
@@ -90,22 +95,35 @@ export default function GstCalculatorPage() {
   const isBlank = amountRaw.trim() === "";
   let result: GstCalculationResult | null = null;
   if (isValid && !isBlank && amountNum > 0) {
-    result = calculateGst(amountNum, mode, effectiveRate);
+    result = calculateGst(amountNum, mode, effectiveRate, includeFurtherTax);
   }
 
   // Record valid calculation into history (debounced)
   React.useEffect(() => {
     if (isValid && !isBlank && amountNum > 0 && result) {
-      const summary = `GST ${effectiveRate}% — Rs ${formatRupees(amountNum, {
+      const summary = `GST ${effectiveRate}%${
+        result.furtherTaxApplied ? " + 4% Further Tax" : ""
+      } — Rs ${formatRupees(amountNum, {
         prefix: false,
       })} (${mode === "add" ? "Add GST" : mode === "remove" ? "Remove GST" : "GST Only"})`;
-      const resultSummary = `Tax Rs ${formatRupees(result.gstAmount, {
-        prefix: false,
-        showPaisaIfDecimal: true,
-      })} / Total Rs ${formatRupees(result.totalAmount, {
-        prefix: false,
-        showPaisaIfDecimal: true,
-      })}`;
+      const resultSummary = result.furtherTaxApplied
+        ? `GST Rs ${formatRupees(result.gstAmount, {
+            prefix: false,
+            showPaisaIfDecimal: true,
+          })} + Further Tax Rs ${formatRupees(result.furtherTaxAmount, {
+            prefix: false,
+            showPaisaIfDecimal: true,
+          })} / Total Rs ${formatRupees(result.totalAmount, {
+            prefix: false,
+            showPaisaIfDecimal: true,
+          })}`
+        : `Tax Rs ${formatRupees(result.gstAmount, {
+            prefix: false,
+            showPaisaIfDecimal: true,
+          })} / Total Rs ${formatRupees(result.totalAmount, {
+            prefix: false,
+            showPaisaIfDecimal: true,
+          })}`;
 
       recordCalculation({
         summary,
@@ -117,6 +135,7 @@ export default function GstCalculatorPage() {
           ratePreset,
           customRateRaw,
           customRateNum,
+          includeFurtherTax,
         },
       });
     }
@@ -127,6 +146,7 @@ export default function GstCalculatorPage() {
     ratePreset,
     customRateRaw,
     customRateNum,
+    includeFurtherTax,
     effectiveRate,
     isValid,
     isBlank,
@@ -136,36 +156,72 @@ export default function GstCalculatorPage() {
 
   // Secondary Results for ResultPanel
   const secondaryResults: SecondaryResult[] = result
-    ? [
-      {
-        label: "Net Base Amount (Exclusive)",
-        value: formatRupees(result.baseAmount, { showPaisaIfDecimal: true }),
-        subtext: "Value of goods/services without tax",
-        highlight: mode === "remove",
-      },
-      {
-        label: `Sales Tax (${result.ratePercentage})`,
-        value: formatRupees(result.gstAmount, { showPaisaIfDecimal: true }),
-        subtext: "General Sales Tax payable to FBR",
-        highlight: mode === "amount_only",
-      },
-      {
-        label: "Total Gross Amount (Inclusive)",
-        value: formatRupees(result.totalAmount, { showPaisaIfDecimal: true }),
-        subtext: "Full invoice cost with tax",
-        highlight: mode === "add",
-      },
-      {
-        label: "Calculation Mode",
-        value:
-          mode === "add"
-            ? `Base + ${result.ratePercentage} GST`
-            : mode === "remove"
-              ? `Base − ${result.ratePercentage} GST`
-              : `GST @ ${result.ratePercentage}`,
-        subtext: `Applied rate: ${result.ratePercentage}`,
-      },
-    ]
+    ? result.furtherTaxApplied
+      ? [
+          {
+            label: "Value before tax (Exclusive)",
+            value: formatRupees(result.baseAmount, { showPaisaIfDecimal: true }),
+            subtext: "Value of goods without tax",
+            highlight: mode === "remove",
+          },
+          {
+            label: `GST (${result.ratePercentage})`,
+            value: formatRupees(result.gstAmount, { showPaisaIfDecimal: true }),
+            subtext: "Standard General Sales Tax payable to FBR",
+            highlight: mode === "amount_only",
+          },
+          {
+            label: "Further tax (4%)",
+            value: formatRupees(result.furtherTaxAmount, { showPaisaIfDecimal: true }),
+            subtext: "Sales Tax Act 1990 s.3(1A) — unregistered buyer",
+          },
+          {
+            label: "Total Gross Amount (Inclusive)",
+            value: formatRupees(result.totalAmount, { showPaisaIfDecimal: true }),
+            subtext: "Full invoice cost with GST + further tax",
+            highlight: mode === "add",
+          },
+          {
+            label: "Calculation Mode",
+            value:
+              mode === "add"
+                ? `Base + ${result.ratePercentage} GST + 4% Further Tax`
+                : mode === "remove"
+                  ? `Base − ${result.ratePercentage} GST − 4% Further Tax`
+                  : `GST @ ${result.ratePercentage} + 4% Further Tax`,
+            subtext: `Applied rate: ${result.ratePercentage} + 4% Further Tax`,
+          },
+        ]
+      : [
+          {
+            label: "Net Base Amount (Exclusive)",
+            value: formatRupees(result.baseAmount, { showPaisaIfDecimal: true }),
+            subtext: "Value of goods/services without tax",
+            highlight: mode === "remove",
+          },
+          {
+            label: `Sales Tax (${result.ratePercentage})`,
+            value: formatRupees(result.gstAmount, { showPaisaIfDecimal: true }),
+            subtext: "General Sales Tax payable to FBR",
+            highlight: mode === "amount_only",
+          },
+          {
+            label: "Total Gross Amount (Inclusive)",
+            value: formatRupees(result.totalAmount, { showPaisaIfDecimal: true }),
+            subtext: "Full invoice cost with tax",
+            highlight: mode === "add",
+          },
+          {
+            label: "Calculation Mode",
+            value:
+              mode === "add"
+                ? `Base + ${result.ratePercentage} GST`
+                : mode === "remove"
+                  ? `Base − ${result.ratePercentage} GST`
+                  : `GST @ ${result.ratePercentage}`,
+            subtext: `Applied rate: ${result.ratePercentage}`,
+          },
+        ]
     : [];
 
   const summaryData = React.useMemo(() => {
@@ -174,10 +230,10 @@ export default function GstCalculatorPage() {
       amountNum,
       mode,
       ratePercent: effectiveRate,
-      result: result || calculateGst(0, mode, effectiveRate),
+      result: result || calculateGst(0, mode, effectiveRate, includeFurtherTax),
       language: lang,
     });
-  }, [amountRaw, amountNum, mode, effectiveRate, result, lang]);
+  }, [amountRaw, amountNum, mode, effectiveRate, includeFurtherTax, result, lang]);
 
   const copySummaryText = React.useMemo(() => {
     return buildWhatsAppText(summaryData, lang);
@@ -234,6 +290,32 @@ export default function GstCalculatorPage() {
           amount: formatRupees(result.gstAmount, { showPaisaIfDecimal: true }),
         },
       },
+      ...(result.furtherTaxApplied
+        ? [
+            {
+              id: "further_tax",
+              isHighlighted: true,
+              cells: {
+                item: (
+                  <div>
+                    <span className="font-semibold text-amber-700 block">Further tax (4%)</span>
+                    <span className="text-xs text-appText-muted">
+                      Sales Tax Act 1990 s.3(1A) — unregistered buyer
+                    </span>
+                  </div>
+                ),
+                percentage: (
+                  <span className="font-bold text-xs text-amber-700">
+                    {result.totalAmount > 0
+                      ? `${((result.furtherTaxAmount / result.totalAmount) * 100).toFixed(1)}%`
+                      : "0%"}
+                  </span>
+                ),
+                amount: formatRupees(result.furtherTaxAmount, { showPaisaIfDecimal: true }),
+              },
+            },
+          ]
+        : []),
     ]
     : [];
 
@@ -326,6 +408,28 @@ export default function GstCalculatorPage() {
         </div>
       )}
 
+      {/* Further Tax Toggle (Unregistered / Non-Active Buyer — Section 3(1A)) */}
+      <div className="p-4 rounded-xl border border-slate-200/90 bg-slate-50/70 space-y-1.5">
+        <label
+          htmlFor="further-tax-toggle"
+          className="flex items-start gap-3 cursor-pointer select-none"
+        >
+          <input
+            id="further-tax-toggle"
+            type="checkbox"
+            checked={includeFurtherTax}
+            onChange={(e) => setIncludeFurtherTax(e.target.checked)}
+            className="mt-0.5 h-5 w-5 rounded border-slate-300 text-accent focus:ring-accent cursor-pointer shrink-0"
+          />
+          <span className="text-sm font-bold text-primary leading-snug">
+            Buyer is unregistered / not an active taxpayer — add 4% further tax
+          </span>
+        </label>
+        <p className="text-xs text-appText-muted pl-8 leading-relaxed">
+          Sales Tax Act 1990 s.3(1A): a further 4% applies when the buyer has no sales tax registration or is not an active taxpayer.
+        </p>
+      </div>
+
       {/* Provincial Services Scope Warning */}
       <div className="p-4 bg-gradient-to-r from-surface via-slate-50 to-surface border border-slate-200/90 rounded-xl text-xs text-appText-muted space-y-1 shadow-2xs">
         <span className="font-bold text-primary block text-xs uppercase tracking-wider flex items-center gap-1.5">
@@ -349,7 +453,7 @@ export default function GstCalculatorPage() {
 
   const resultPanel = (
     <ResultPanel
-      title={`GST Result (${effectiveRate}%)`}
+      title={includeFurtherTax ? `GST Result (${effectiveRate}% + 4% Further Tax)` : `GST Result (${effectiveRate}%)`}
       mainLabel={
         mode === "add"
           ? "Total Payable (Invoice Amount)"
@@ -371,13 +475,17 @@ export default function GstCalculatorPage() {
       }
       mainSubtext={
         result
-          ? `Includes ${formatRupees(result.gstAmount, { showPaisaIfDecimal: true })} Sales Tax @ ${result.ratePercentage}`
+          ? result.furtherTaxApplied
+            ? `Includes ${formatRupees(result.gstAmount, { showPaisaIfDecimal: true })} GST (${result.ratePercentage}) + ${formatRupees(result.furtherTaxAmount, { showPaisaIfDecimal: true })} Further Tax (4%)`
+            : `Includes ${formatRupees(result.gstAmount, { showPaisaIfDecimal: true })} Sales Tax @ ${result.ratePercentage}`
           : undefined
       }
       statusBadge={
         result
           ? {
-            text: `Sales Tax: ${formatRupees(result.gstAmount, { showPaisaIfDecimal: true })}`,
+            text: result.furtherTaxApplied
+              ? `GST + Further Tax: ${formatRupees(result.totalTaxAmount, { showPaisaIfDecimal: true })}`
+              : `Sales Tax: ${formatRupees(result.gstAmount, { showPaisaIfDecimal: true })}`,
             variant: "warning",
           }
           : undefined
@@ -393,6 +501,7 @@ export default function GstCalculatorPage() {
 
   const baseFormatted = result ? formatRupees(result.baseAmount, { prefix: false, showPaisaIfDecimal: true }) : "0";
   const gstFormatted = result ? formatRupees(result.gstAmount, { prefix: false, showPaisaIfDecimal: true }) : "0";
+  const furtherFormatted = result ? formatRupees(result.furtherTaxAmount, { prefix: false, showPaisaIfDecimal: true }) : "0";
   const totalFormatted = result ? formatRupees(result.totalAmount, { prefix: false, showPaisaIfDecimal: true }) : "0";
   const rateLabel = result ? (result.ratePercentage === "18%" ? "18%" : result.ratePercentage) : "18%";
 
@@ -400,18 +509,30 @@ export default function GstCalculatorPage() {
     <ExplanationBox
       type="tax"
       romanUrduText={
-        mode === "add"
-          ? `Aap ne raqam Rs ${baseFormatted} likhi. Add mode mein ${rateLabel} GST Rs ${gstFormatted} banta hai. Kul raqam Rs ${baseFormatted} + Rs ${gstFormatted} = Rs ${totalFormatted} banti hai.`
-          : mode === "remove"
-            ? `Aap ne kul raqam Rs ${totalFormatted} likhi. Is mein se ${rateLabel} GST nikaalne par asal raqam Rs ${baseFormatted} aur GST Rs ${gstFormatted} banta hai.`
-            : `Aap ne raqam Rs ${baseFormatted} likhi. Is par ${rateLabel} GST Rs ${gstFormatted} banta hai.`
+        result.furtherTaxApplied
+          ? mode === "add"
+            ? `Aap ne raqam Rs ${baseFormatted} likhi (unregistered buyer). Add mode mein ${rateLabel} GST Rs ${gstFormatted} aur 4% further tax Rs ${furtherFormatted} banta hai. Kul raqam Rs ${baseFormatted} + Rs ${gstFormatted} + Rs ${furtherFormatted} = Rs ${totalFormatted} banti hai.`
+            : mode === "remove"
+              ? `Aap ne kul raqam Rs ${totalFormatted} likhi (unregistered buyer). Is mein se ${rateLabel} GST aur 4% further tax nikaalne par asal qeemat Rs ${baseFormatted}, GST Rs ${gstFormatted} aur further tax Rs ${furtherFormatted} banta hai.`
+              : `Aap ne GST raqam Rs ${gstFormatted} (${rateLabel}) likhi. Asal qeemat Rs ${baseFormatted} aur unregistered buyer ke liye 4% further tax Rs ${furtherFormatted} shamil karne par kul raqam Rs ${totalFormatted} banti hai.`
+          : mode === "add"
+            ? `Aap ne raqam Rs ${baseFormatted} likhi. Add mode mein ${rateLabel} GST Rs ${gstFormatted} banta hai. Kul raqam Rs ${baseFormatted} + Rs ${gstFormatted} = Rs ${totalFormatted} banti hai.`
+            : mode === "remove"
+              ? `Aap ne kul raqam Rs ${totalFormatted} likhi. Is mein se ${rateLabel} GST nikaalne par asal raqam Rs ${baseFormatted} aur GST Rs ${gstFormatted} banta hai.`
+              : `Aap ne raqam Rs ${baseFormatted} likhi. Is par ${rateLabel} GST Rs ${gstFormatted} banta hai.`
       }
       englishText={
-        mode === "add"
-          ? `You entered Rs ${baseFormatted}. In Add mode, ${rateLabel} GST is Rs ${gstFormatted}. Total = Rs ${baseFormatted} + Rs ${gstFormatted} = Rs ${totalFormatted}.`
-          : mode === "remove"
-            ? `You entered a total of Rs ${totalFormatted}. Removing ${rateLabel} GST gives a base amount of Rs ${baseFormatted} and GST of Rs ${gstFormatted}.`
-            : `You entered Rs ${baseFormatted}. GST at ${rateLabel} on this amount is Rs ${gstFormatted}.`
+        result.furtherTaxApplied
+          ? mode === "add"
+            ? `You entered Rs ${baseFormatted} (unregistered buyer). In Add mode, ${rateLabel} GST is Rs ${gstFormatted} and 4% further tax is Rs ${furtherFormatted}. Total = Rs ${baseFormatted} + Rs ${gstFormatted} + Rs ${furtherFormatted} = Rs ${totalFormatted}.`
+            : mode === "remove"
+              ? `You entered a total of Rs ${totalFormatted} (unregistered buyer). Removing ${rateLabel} GST and 4% further tax gives a value before tax of Rs ${baseFormatted}, GST of Rs ${gstFormatted}, and further tax of Rs ${furtherFormatted}.`
+              : `You entered GST of Rs ${gstFormatted} at ${rateLabel}. That gives a value before tax of Rs ${baseFormatted}, plus 4% further tax of Rs ${furtherFormatted}, totaling Rs ${totalFormatted}.`
+          : mode === "add"
+            ? `You entered Rs ${baseFormatted}. In Add mode, ${rateLabel} GST is Rs ${gstFormatted}. Total = Rs ${baseFormatted} + Rs ${gstFormatted} = Rs ${totalFormatted}.`
+            : mode === "remove"
+              ? `You entered a total of Rs ${totalFormatted}. Removing ${rateLabel} GST gives a base amount of Rs ${baseFormatted} and GST of Rs ${gstFormatted}.`
+              : `You entered Rs ${baseFormatted}. GST at ${rateLabel} on this amount is Rs ${gstFormatted}.`
       }
       referenceContentEn={
         <div className="space-y-1.5">
@@ -468,8 +589,12 @@ export default function GstCalculatorPage() {
 
   const breakdownSection = result ? (
     <BreakdownTable
-      title={`Invoice Breakdown @ ${result.ratePercentage} GST`}
-      subtitle="Complete breakdown showing pre-tax base, GST levy, and gross payable."
+      title={`Invoice Breakdown @ ${result.ratePercentage} GST${result.furtherTaxApplied ? " + 4% Further Tax" : ""}`}
+      subtitle={
+        result.furtherTaxApplied
+          ? "Complete breakdown showing value before tax, GST, 4% further tax (s.3(1A)), and gross payable."
+          : "Complete breakdown showing pre-tax base, GST levy, and gross payable."
+      }
       columns={breakdownColumns}
       rows={breakdownRows}
       totalLabel="Total Payable Invoice Amount"

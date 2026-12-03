@@ -77,6 +77,11 @@ export const gstPageContent: CalculatorPageContent = {
       answer:
         "No. 18% is the standard GST rate on most goods in Pakistan, but some goods are exempt or zero-rated, and services are taxed separately by the provinces at different rates. This calculator applies the 18% standard rate on goods, and also lets you enter a custom rate for any special case. Always check the current SRO or your invoice for the exact rate on a specific item.",
     },
+    {
+      question: "What is the 4% further tax on GST in Pakistan?",
+      answer:
+        "When a registered seller supplies taxable goods to a buyer who has no sales tax registration number or is not an active taxpayer, section 3(1A) of the Sales Tax Act 1990 adds a further tax of 4% of the value (excluding tax) on top of the standard 18% GST — so the total becomes 22% of the value before tax. Example: goods worth Rs 50,000 before tax cost Rs 61,000 (Rs 9,000 GST + Rs 2,000 further tax). Tick the \"unregistered buyer\" box in the calculator above to include it. It does not apply when the buyer is registered and active.",
+    },
   ],
   source: "Federal Board of Revenue (FBR)",
   sourceDocument: "Sales Tax Act 1990, as amended to 30 June 2026",
