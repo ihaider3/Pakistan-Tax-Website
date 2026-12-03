@@ -31,7 +31,7 @@ describe("Prompt 68 — Salary Tax Page SEO with Trending Keywords", () => {
     expect(qs).toContain("Surcharge khatam hua?");
     expect(qs).toContain("Take-home kaise nikalein?");
     expect(qs).toContain("Kia freelance ya business income is calculator mein shamil hai?");
-    expect(qs).toContain("Is salary tax the same as income tax in Pakistan?");
+    expect(qs).toContain("Is this an income tax calculator for Pakistan?");
 
     const faq1 = calculatorPages.salary.faqs.find(
       (f) => f.question === "How much tax is deducted from my salary every month in Pakistan?"

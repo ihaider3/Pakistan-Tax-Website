@@ -424,8 +424,8 @@ export default function SalaryTaxCalculatorPage() {
     },
     faqs: content.faqs.map((faq) => {
       const romanAnswers: Record<string, string> = {
-        "Is salary tax the same as income tax in Pakistan?":
-          "Jee haan — salary tax dar-asl tanhwah ki aamdani par lagne wala income tax hi hai. Yeh Income Tax Ordinance 2001 ke Section 149 ke teht employer (idara) tanhwah dete waqt kaat-ta hai, jiske liye is page par diye gaye TY2027 slabs istemal hotay hain. Upar apni mahana tankhwah darj karein to calculator aap ka mahana aur salana income tax khud dikha deta hai.",
+        "Is this an income tax calculator for Pakistan?":
+          "Jee haan — yeh salary calculator dar-asl Pakistan mein tanhwah ki aamdani par lagne wala income tax nikalne ke liye hai. Yeh Income Tax Ordinance 2001 ke Section 149 ke teht employer (idara) tanhwah dete waqt kaat-ta hai, jiske liye is page par diye gaye TY2027 slabs (Finance Act 2026) istemal hotay hain. Upar apni mahana tankhwah darj karein to calculator aap ka mahana aur salana income tax khud dikha deta hai.",
         "How much tax is deducted from my salary every month in Pakistan?":
           "Aapka employer Income Tax Ordinance ke Section 149 ke teht Finance Act 2026 (Tax Year 2027) ke slabs istemal karte hue har mahine income tax kaat-ta hai. Maslan Rs 150,000 mahana tankhwah par mahana Rs 6,000 (salana Rs 72,000) aur Rs 100,000 mahana par sirf Rs 500 mahana tax kat-ta hai. Apni sahi deduction jan-ne ke liye upar apni mahana tankhwah darj karein.",
         "How is salary tax calculated for 2026-27?":

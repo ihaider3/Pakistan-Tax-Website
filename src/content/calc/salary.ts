@@ -69,9 +69,9 @@ export const salaryPageContent: CalculatorPageContent = {
         "Nahi. Yeh calculator sirf salaried individuals (Section 149) ke liye hai jinki aamdani ka kam az kam 75% hissa salary se aata hai. Business aur freelancers par alag slabs lagu hotay hain.",
     },
     {
-      question: "Is salary tax the same as income tax in Pakistan?",
+      question: "Is this an income tax calculator for Pakistan?",
       answer:
-        "Yes — salary tax is income tax charged on salary income. It is deducted at source by the employer under section 149 of the Income Tax Ordinance 2001, using the TY2027 slabs shown on this page. Enter your monthly salary above and the calculator shows your monthly and annual income tax. No figure may be hardcoded in the answer — the calculator on this page already computes it live.",
+        "Yes — this salary tax calculator is an income tax calculator for Pakistan: it calculates the income tax on your salary using the TY2027 slabs (Finance Act 2026), deducted at source by the employer under section 149 of the Income Tax Ordinance 2001. Enter your monthly salary above and the calculator shows your monthly and annual income tax. No figure may be hardcoded in the answer — the calculator on this page already computes it live.",
     },
     {
       question: "How much tax is deducted from my salary every month in Pakistan?",

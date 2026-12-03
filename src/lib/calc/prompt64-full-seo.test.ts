@@ -44,12 +44,12 @@ describe("Prompt 64 — FULL On-Page SEO: trending keywords for every page", () 
   it("Regression Test 6: New FAQs exist in content definitions", () => {
     // Salary FAQ
     const salaryFaq = calculatorPages.salary.faqs.find((f) =>
-      f.question.includes("Is salary tax the same as income tax in Pakistan?")
+      f.question.includes("Is this an income tax calculator for Pakistan?")
     );
     expect(salaryFaq).toBeDefined();
-    expect(salaryFaq?.answer).toContain("salary tax is income tax charged on salary income");
+    expect(salaryFaq?.answer).toContain("this salary tax calculator is an income tax calculator for Pakistan");
     expect(salaryFaq?.answer).toContain("section 149 of the Income Tax Ordinance 2001");
-    expect(salaryFaq?.answer).toContain("TY2027 slabs");
+    expect(salaryFaq?.answer).toContain("TY2027 slabs (Finance Act 2026)");
 
     // GST Credit FAQ
     const gstFaq = calculatorPages.gst.faqs.find((f) =>

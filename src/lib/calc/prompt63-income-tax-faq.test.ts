@@ -27,15 +27,15 @@ describe("Prompt 63 — On-page SEO: add 'income tax calculator Pakistan' natura
     expect(res.zakatDue).toBe(12500);
   });
 
-  it("Regression Test 3: Salary FAQ 'Is salary tax the same as income tax in Pakistan?' exists", () => {
+  it("Regression Test 3: Salary FAQ 'Is this an income tax calculator for Pakistan?' exists", () => {
     const salaryFaq = calculatorPages.salary.faqs.find((f) =>
-      f.question.includes("Is salary tax the same as income tax in Pakistan?")
+      f.question.includes("Is this an income tax calculator for Pakistan?")
     );
     expect(salaryFaq).toBeDefined();
-    expect(salaryFaq?.question).toBe("Is salary tax the same as income tax in Pakistan?");
-    expect(salaryFaq?.answer).toContain("salary tax is income tax charged on salary income");
+    expect(salaryFaq?.question).toBe("Is this an income tax calculator for Pakistan?");
+    expect(salaryFaq?.answer).toContain("this salary tax calculator is an income tax calculator for Pakistan");
     expect(salaryFaq?.answer).toContain("section 149 of the Income Tax Ordinance 2001");
-    expect(salaryFaq?.answer).toContain("TY2027 slabs");
+    expect(salaryFaq?.answer).toContain("TY2027 slabs (Finance Act 2026)");
   });
 
   it("Regression Test 4: Titles unchanged", () => {
