@@ -96,7 +96,7 @@ export default function Footer({
                   <span className="hidden md:inline-flex md:animate-ping absolute h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
                 </span>
-                <span>Zero Server Storage Guarantee</span>
+                <span>What Stays on Your Device</span>
               </div>
               <p className="text-xs text-slate-300 font-medium leading-relaxed">
                 <strong className="text-white font-extrabold">{siteConfig.privacyClaim}</strong>{" "}

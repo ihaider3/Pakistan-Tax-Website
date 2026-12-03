@@ -8,14 +8,14 @@ import { AdsterraNativeBanner } from "@/components/AdsterraSlot";
 export const metadata: Metadata = {
   title: "Privacy Policy — CalculationHub | 100% Client-Side",
   description:
-    "Read our 100% client-side privacy policy. Your financial numbers never leave your phone or browser. Zero server storage, no database, and no cookies.",
+    "Your calculator inputs never leave your device — computed on your phone or browser, never sent to our servers. Feedback you choose to send is stored so we can read it; anonymous visit counts help us improve the site.",
   alternates: {
     canonical: `${siteUrl}/privacy-policy`,
   },
   openGraph: {
     title: "Privacy Policy — CalculationHub | 100% Client-Side",
     description:
-      "Read our 100% client-side privacy policy. Your financial numbers never leave your phone or browser. Zero server storage, no database, and no cookies.",
+      "Your calculator inputs never leave your device — computed on your phone or browser, never sent to our servers. Feedback you choose to send is stored so we can read it; anonymous visit counts help us improve the site.",
     url: `${siteUrl}/privacy-policy`,
     type: "website",
     siteName: "CalculationHub",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Privacy Policy — CalculationHub | 100% Client-Side",
     description:
-      "Read our 100% client-side privacy policy. Your financial numbers never leave your phone or browser. Zero server storage, no database, and no cookies.",
+      "Your calculator inputs never leave your device — computed on your phone or browser, never sent to our servers. Feedback you choose to send is stored so we can read it; anonymous visit counts help us improve the site.",
     images: ["/images/og-share-1200x630.png"],
   },
 };
@@ -55,28 +55,46 @@ export default function PrivacyPolicyPage() {
 
       <div className="space-y-6 text-sm sm:text-base text-appText leading-relaxed">
         <div className="p-5 bg-accent-soft rounded-xl border border-accent/30 space-y-2">
-          <h2 className="text-lg font-bold text-accent">Zero Server Storage Guarantee</h2>
+          <h2 className="text-lg font-bold text-accent">What Stays on Your Device</h2>
           <p className="text-appText">
-            When you enter your salary, cash balances, property valuations, or family size into any calculator on <strong>{siteConfig.brandName}</strong>, that information is processed exclusively inside your device&apos;s web browser memory.
+            When you enter your salary, cash balances, property valuations, or family size into any calculator on <strong>{siteConfig.brandName}</strong>, that information is processed inside your device&apos;s web browser and is never sent to our servers.
           </p>
         </div>
 
         <section className="space-y-2">
-          <h2 className="text-xl font-bold text-primary">1. No Backend &amp; No Database</h2>
+          <h2 className="text-xl font-bold text-primary">1. Your Calculator Inputs Stay on Your Device</h2>
           <p>
-            This website does not have a backend database or user account system. We do not store your name, CNIC, salary figures, bank balances, or real estate values. When you close or refresh your browser tab, your entered numbers are gone.
+            When you enter your salary, cash balances, property valuations, or family size into any calculator on CalculationHub, that information is processed only inside your device&apos;s web browser. It is never sent to our servers and never stored on our servers. Your recent calculations (maximum 10) are saved only in your own browser&apos;s local storage on your device, with a per-row delete option and a Clear button — closing or refreshing the tab does not delete that on-device history; only you can clear it.
           </p>
         </section>
 
+        <section className="space-y-3">
+          <h2 className="text-xl font-bold text-primary">2. What We Do Store</h2>
+          <ul className="list-disc pl-5 space-y-2">
+            <li>
+              <strong>Feedback you send:</strong> when you submit feedback, your message is stored in our database (Supabase) and emailed to our team (Resend) so we can read it and act on it. Feedback is optional and is only sent when you press submit.
+            </li>
+            <li>
+              <strong>Anonymous usage counts:</strong> we record page views and per-tool usage counts through a privacy-first beacon (<code>POST /api/track</code>) using hashed visitor IDs. No raw IP address is stored, no cookies are used for this, no names or email addresses are collected, and the numbers you enter into a calculator are never recorded. Daily summaries are kept; raw rows are deleted after 90 days.
+            </li>
+            <li>
+              <strong>Live gold and silver rates:</strong> the Zakat calculator fetches current gold and silver rates from public rate APIs. No personal data is sent with those requests.
+            </li>
+            <li>
+              <strong>Advertising:</strong> the site loads third-party advertising scripts (Google AdSense, Adsterra). Those providers may use cookies under their own privacy policies.
+            </li>
+          </ul>
+        </section>
+
         <section className="space-y-2">
-          <h2 className="text-xl font-bold text-primary">2. No Account Registration or Login</h2>
+          <h2 className="text-xl font-bold text-primary">3. No Account Registration or Login</h2>
           <p>
             You will never be asked to sign up, provide an email address, or log in to use our calculators. All tools are 100% free and open for public benefit.
           </p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-xl font-bold text-primary">3. Analytics &amp; Cookies</h2>
+          <h2 className="text-xl font-bold text-primary">4. Analytics &amp; Cookies</h2>
           <p>
             The site counts visits and calculator uses to improve the website. It records only the page visited, the tool used, the device type, and the referrer domain. It uses no cookies, stores no IP address, name, or email for analytics, and never records the numbers entered into a calculator.
           </p>
@@ -86,7 +104,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-xl font-bold text-primary">4. Contacting Us</h2>
+          <h2 className="text-xl font-bold text-primary">5. Contacting Us</h2>
           <p>
             If you have questions regarding this privacy policy or our technical architecture, please reach out via our{" "}
             <a href="/contact" className="text-accent font-semibold hover:underline">
@@ -97,7 +115,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-xl font-bold text-primary">5. User Feedback &amp; Defect Reports</h2>
+          <h2 className="text-xl font-bold text-primary">6. User Feedback &amp; Defect Reports</h2>
           <p>
             When you voluntarily submit a bug report, feedback, or feature suggestion using our on-site feedback button, we collect your selected category, calculator context, message, optional rating, optional name, optional email address, optional screenshot, and submission date. This information is collected solely to fix technical defects, verify statutory tax calculations, and improve the website.
           </p>
