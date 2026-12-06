@@ -1,16 +1,16 @@
 {
-  "goldPerTolaPKR": 392812.51,
-  "silverPerTolaPKR": 4797.4,
-  "goldPerGramPKR": 33688.87,
-  "silverPerGramPKR": 411.44,
-  "nisabGoldPKR": 2946094,
-  "nisabSilverPKR": 251863,
-  "usdPkr": 276.1,
+  "goldPerTolaPKR": 392897.87,
+  "silverPerTolaPKR": 4798.44,
+  "goldPerGramPKR": 33696.19,
+  "silverPerGramPKR": 411.53,
+  "nisabGoldPKR": 2946734,
+  "nisabSilverPKR": 251918,
+  "usdPkr": 276.16,
   "xauUsd": 3795.15,
   "xagUsd": 46.35,
   "source": "International spot price (gold-api.com) + USD/PKR (open.er-api.com). NOT the Sarafa official rate.",
-  "lastUpdated": "2026-12-05T20:59:55+05:00",
-  "lastUpdatedLabel": "5 Dec 2026, 20:59 PKT",
-  "lastChecked": "2026-12-05T20:59:55+05:00",
-  "lastCheckedLabel": "5 Dec 2026, 20:59 PKT"
+  "lastUpdated": "2026-12-06T21:01:53+05:00",
+  "lastUpdatedLabel": "6 Dec 2026, 21:01 PKT",
+  "lastChecked": "2026-12-06T21:01:53+05:00",
+  "lastCheckedLabel": "6 Dec 2026, 21:01 PKT"
 }
