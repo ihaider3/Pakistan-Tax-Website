@@ -95,6 +95,9 @@ const structuredData = {
       alternateName: ["CalculationHubs", "calculationhubs.com"],
       url: siteUrl,
       logo: `${siteUrl}/images/CalculationHub_Logo_Full.webp`,
+      sameAs: ["https://www.facebook.com/profile.php?id=61597512382098"],
+      email: "calculationhubs@gmail.com",
+      telephone: "+92-331-2018512",
     },
     {
       "@type": "FAQPage",
