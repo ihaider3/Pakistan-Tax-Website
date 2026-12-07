@@ -68,7 +68,7 @@ export default function Footer({
               <Link href="/" className="inline-block group" aria-label="CalculationHub Homepage">
                 <div className="bg-white rounded-2xl px-4 py-2.5 shadow-lg shadow-black/20 ring-1 ring-white/30 inline-flex items-center">
                   <img
-                    src="/images/CalculationHub_Logo_Full.webp"
+                    src="/images/CalculationHub_Logo_Full.webp?v=2"
                     alt="CalculationHub"
                     width={400}
                     height={98}

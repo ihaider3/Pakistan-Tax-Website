@@ -93,7 +93,7 @@ export default function Header() {
             aria-label="CalculationHub Homepage"
           >
             <img
-              src="/images/CalculationHub_Logo_Full.webp"
+              src="/images/CalculationHub_Logo_Full.webp?v=2"
               alt="CalculationHub"
               width={400}
               height={98}
