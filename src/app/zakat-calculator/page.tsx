@@ -992,6 +992,12 @@ export default function ZakatCalculatorPage() {
         </div>
       )}
 
+      <p className="text-[11px] text-slate-500 font-medium leading-relaxed px-1">
+        {lang === "roman"
+          ? "Note: Ye rates international spot price se USD/PKR rate par convert kiye gaye hain. Pakistan ke local Sarafa market ka rate is se mukhtalif (aam tor par zyada) ho sakta hai, is liye aap ke local jeweller ka rate yahan dikhaye gaye rate se match na kare to ye normal hai."
+          : "Note: These rates are converted from the international spot price at the USD/PKR exchange rate. Pakistan's local Sarafa market rate can be different (usually higher), so your local jeweller's rate may not match the rate shown here."}
+      </p>
+
       {/* Cross-link to Ushr Calculator (Part 4) */}
       <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-50/90 via-teal-50/50 to-lime-50/60 border border-emerald-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
         <div className="text-xs sm:text-sm text-slate-800 leading-snug">
@@ -1118,7 +1124,7 @@ export default function ZakatCalculatorPage() {
         : "Enter your cash, bank balances, business trade goods, and investment valuations.",
       lang === "roman"
         ? "Gold aur silver ki rates har dafa page kholne par live update hoti hain — hamesha taaza market rates."
-        : "Gold and silver rates update live every time you open this page — always the latest market rates.",
+        : "Gold and silver rates update live every time you open this page — always the latest international spot rates.",
       lang === "roman"
         ? "Net Zakatable Wealth maloom karne ke liye short-term wajibat / qarze deduct karein."
         : "Add any short-term deductible liabilities/debts to calculate your Net Zakatable Wealth.",
