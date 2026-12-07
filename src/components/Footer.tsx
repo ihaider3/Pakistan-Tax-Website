@@ -68,7 +68,7 @@ export default function Footer({
               <Link href="/" className="inline-block group" aria-label="CalculationHub Homepage">
                 <div className="bg-white rounded-2xl px-4 py-2.5 shadow-lg shadow-black/20 ring-1 ring-white/30 inline-flex items-center">
                   <img
-                    src="/images/CalculationHub_Logo_Full.webp?v=2"
+                    src="/images/CalculationHub_Logo_Full.webp?v=3"
                     alt="CalculationHub"
                     width={400}
                     height={98}
@@ -109,9 +109,9 @@ export default function Footer({
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-2 border-b border-white/10 pb-2.5">
               <span className="w-2 h-2 rounded-full bg-accent-light"></span>
-              <h4 className="font-black text-white text-sm uppercase tracking-wider">
+              <h2 className="font-black text-white text-sm uppercase tracking-wider">
                 Official Calculators
-              </h4>
+              </h2>
             </div>
             <ul className="space-y-1.5 md:space-y-2.5">
               {calculatorLinks.map((item, idx) => (
@@ -139,9 +139,9 @@ export default function Footer({
           <div className="lg:col-span-3 space-y-4">
             <div className="flex items-center gap-2 border-b border-white/10 pb-2.5">
               <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <h4 className="font-black text-white text-sm uppercase tracking-wider">
+              <h2 className="font-black text-white text-sm uppercase tracking-wider">
                 Platform &amp; Legal
-              </h4>
+              </h2>
             </div>
             <ul className="space-y-1.5 md:space-y-2">
               {legalLinks.map((item, idx) => (

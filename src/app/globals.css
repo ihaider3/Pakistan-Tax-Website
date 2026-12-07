@@ -63,11 +63,11 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+  }
 
-    .cv-below-fold {
-      content-visibility: auto;
-      contain-intrinsic-size: auto 600px;
-    }
+  .cv-below-fold {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
   }
 
   .font-urdu {

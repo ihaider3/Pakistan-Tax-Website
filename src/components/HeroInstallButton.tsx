@@ -15,7 +15,7 @@ export function HeroInstallButton() {
         type="button"
         onClick={promptInstall}
         className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-primary via-[#0E355D] to-primary text-white border border-slate-700/60 shadow-md shadow-primary/25 hover:shadow-lg hover:scale-102 active:scale-98 transition-all cursor-pointer"
-        aria-label="Install CalculationHub App"
+        aria-label="Install App (Free) — CalculationHub"
       >
         <span className="text-sm">📲</span>
         <span>Install App (Free)</span>

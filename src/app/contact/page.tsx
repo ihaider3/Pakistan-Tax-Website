@@ -40,9 +40,21 @@ export const metadata: Metadata = {
 
 export default async function ContactPage() {
   const content = await getSiteContent();
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Contact CalculationHub — Feedback & New Tool Requests",
+    url: `${siteUrl}/contact`,
+    inLanguage: "en-PK",
+    isPartOf: { "@id": `${siteUrl}/#website` },
+  };
 
   return (
     <div className="max-w-[800px] mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       <Breadcrumb items={[{ label: "Contact", href: "/contact" }]} />
       <div>
         <span className="text-xs font-bold text-accent uppercase tracking-widest bg-accent-soft px-2.5 py-1 rounded-full border border-accent/20">

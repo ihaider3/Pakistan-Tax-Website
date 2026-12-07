@@ -64,7 +64,7 @@ export default function SearchBox({ className = "" }: { className?: string }) {
           </button>
         ) : (
           <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
-            <span className="text-[11px] font-semibold text-appText-muted/70 bg-surface px-2 py-0.5 rounded-md border border-appBorder">
+            <span className="text-[11px] font-semibold text-slate-600 bg-surface px-2 py-0.5 rounded-md border border-appBorder">
               Instant
             </span>
           </div>

@@ -36,5 +36,22 @@ export const metadata: Metadata = {
 };
 
 export default function MethodologyPage() {
-  return <MethodologyClient />;
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Pakistan Tax Slabs 2026-27 — Methodology | CalculationHub",
+    url: `${siteUrl}/methodology`,
+    inLanguage: "en-PK",
+    isPartOf: { "@id": `${siteUrl}/#website` },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+      <MethodologyClient />
+    </>
+  );
 }

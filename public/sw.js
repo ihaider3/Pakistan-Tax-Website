@@ -1,6 +1,6 @@
 // P77 / P66 — Performance Optimized Service Worker
 // Cache-first for installed PWA, stale-while-revalidate for navigation pages
-const CACHE_NAME = "calc-hub-cache-v7";
+const CACHE_NAME = "calc-hub-cache-v8";
 
 const PRECACHE_URLS = [
   "/",
@@ -23,7 +23,7 @@ const PRECACHE_URLS = [
   "/icon-512x512.png",
   "/icon-512x512-maskable.png",
   "/apple-touch-icon.png",
-  "/images/CalculationHub_Logo_Full.webp?v=2",
+  "/images/CalculationHub_Logo_Full.webp?v=3",
   "/images/CalculationHub_App_Icon.webp",
   "/images/og-share-1200x630.png",
   "/data/rates.json",
