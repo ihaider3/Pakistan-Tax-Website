@@ -262,8 +262,8 @@ export default function ZakatCalculatorPage() {
         result.zakatDue > 0
           ? `Zakat Rs ${formatRupees(result.zakatDue, { prefix: false })}`
           : result.isZakatDue
-          ? "Zakat Due"
-          : "Below Nisab — Rs 0";
+            ? "Zakat Due"
+            : "Below Nisab — Rs 0";
 
       recordCalculation({
         summary,
@@ -388,15 +388,15 @@ export default function ZakatCalculatorPage() {
       })),
     ...(result.totalDebts > 0
       ? [
-          {
-            id: "debts",
-            cells: {
-              category: <span className="font-semibold text-red-700">Less: Deductible Debts</span>,
-              detail: <span className="text-xs text-red-600">Immediate liabilities due</span>,
-              value: `-${formatRupees(result.totalDebts, { prefix: false })}`,
-            },
+        {
+          id: "debts",
+          cells: {
+            category: <span className="font-semibold text-red-700">Less: Deductible Debts</span>,
+            detail: <span className="text-xs text-red-600">Immediate liabilities due</span>,
+            value: `-${formatRupees(result.totalDebts, { prefix: false })}`,
           },
-        ]
+        },
+      ]
       : []),
   ];
 
@@ -477,16 +477,16 @@ export default function ZakatCalculatorPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <MoneyInput
-              id="cash-input"
-              label="Cash in Hand — Naqad raqam"
-              value={cashRaw}
-              onChange={(r, v) => {
-                setCashRaw(r);
-                setCashNum(v);
-              }}
-              placeholder="e.g. 500,000"
-            />
+              <MoneyInput
+                id="cash-input"
+                label="Cash in Hand — Naqad raqam"
+                value={cashRaw}
+                onChange={(r, v) => {
+                  setCashRaw(r);
+                  setCashNum(v);
+                }}
+                placeholder="e.g. 500,000"
+              />
               <MoneyInput
                 id="bank-input"
                 label="Bank Savings / Deposits — Bank balance"
@@ -562,11 +562,10 @@ export default function ZakatCalculatorPage() {
                         role="radio"
                         aria-checked={goldUnit === "tola"}
                         onClick={() => setGoldUnit("tola")}
-                        className={`min-h-[34px] px-2.5 py-1 text-xs font-bold rounded-md transition-all cursor-pointer whitespace-nowrap select-none ${
-                          goldUnit === "tola"
-                            ? "bg-primary text-white shadow-xs"
-                            : "text-slate-600 hover:text-primary hover:bg-white/70"
-                        }`}
+                        className={`min-h-[34px] px-2.5 py-1 text-xs font-bold rounded-md transition-all cursor-pointer whitespace-nowrap select-none ${goldUnit === "tola"
+                          ? "bg-primary text-white shadow-xs"
+                          : "text-slate-600 hover:text-primary hover:bg-white/70"
+                          }`}
                       >
                         Tola
                       </button>
@@ -575,11 +574,10 @@ export default function ZakatCalculatorPage() {
                         role="radio"
                         aria-checked={goldUnit === "grams"}
                         onClick={() => setGoldUnit("grams")}
-                        className={`min-h-[34px] px-2.5 py-1 text-xs font-bold rounded-md transition-all cursor-pointer whitespace-nowrap select-none ${
-                          goldUnit === "grams"
-                            ? "bg-primary text-white shadow-xs"
-                            : "text-slate-600 hover:text-primary hover:bg-white/70"
-                        }`}
+                        className={`min-h-[34px] px-2.5 py-1 text-xs font-bold rounded-md transition-all cursor-pointer whitespace-nowrap select-none ${goldUnit === "grams"
+                          ? "bg-primary text-white shadow-xs"
+                          : "text-slate-600 hover:text-primary hover:bg-white/70"
+                          }`}
                       >
                         Grams
                       </button>
@@ -644,11 +642,10 @@ export default function ZakatCalculatorPage() {
                         role="radio"
                         aria-checked={isSelected}
                         onClick={() => setGoldPurity(p.value)}
-                        className={`min-h-[40px] px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition-all duration-150 flex items-center justify-center text-center cursor-pointer ${
-                          isSelected
-                            ? "bg-primary text-white shadow-sm scale-[1.01]"
-                            : "text-slate-600 hover:text-primary hover:bg-white/80"
-                        }`}
+                        className={`min-h-[40px] px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition-all duration-150 flex items-center justify-center text-center cursor-pointer ${isSelected
+                          ? "bg-primary text-white shadow-sm scale-[1.01]"
+                          : "text-slate-600 hover:text-primary hover:bg-white/80"
+                          }`}
                       >
                         <span>{p.label}</span>
                       </button>
@@ -669,18 +666,18 @@ export default function ZakatCalculatorPage() {
                       ? `Aapka darj karda rate: Rs ${goldRateNum.toFixed(2)}/tola (Manual rate).`
                       : `Manual rate: Rs ${goldRateNum.toFixed(2)}/tola. Entered by user.`)
                     : !isOnline
-                    ? `Offline — rates from ${rates.lastUpdatedLabel}. Gold: Rs ${rates.goldPerTolaPKR.toFixed(2)}/tola. Stored locally on device.`
-                    : isFetching
-                    ? (lang === "roman"
-                      ? `Taaza rates load ho rahe hain… (Pichli rate: Rs ${rates.goldPerTolaPKR.toFixed(2)}/tola — ${rates.lastUpdatedLabel})`
-                      : `Loading live rates… (Previous rate: Rs ${rates.goldPerTolaPKR.toFixed(2)}/tola — ${rates.lastUpdatedLabel})`)
-                    : status === "live"
-                    ? (lang === "roman"
-                      ? `Live rate — updated ${rates.lastUpdatedLabel}. Gold: Rs ${rates.goldPerTolaPKR.toFixed(2)}/tola. Ye international spot price se hisab hai.`
-                      : `Live rate — updated ${rates.lastUpdatedLabel}. Gold: Rs ${rates.goldPerTolaPKR.toFixed(2)}/tola. Calculated from international spot price.`)
-                    : (lang === "roman"
-                      ? `Aakhri available rates (${rates.lastUpdatedLabel}) se dikhaye ja rahe hain. Gold: Rs ${rates.goldPerTolaPKR.toFixed(2)}/tola.`
-                      : `Showing last available rates from ${rates.lastUpdatedLabel}. Gold: Rs ${rates.goldPerTolaPKR.toFixed(2)}/tola.`)}
+                      ? `Offline — rates from ${rates.lastUpdatedLabel}. Gold: Rs ${rates.goldPerTolaPKR.toFixed(2)}/tola. Stored locally on device.`
+                      : isFetching
+                        ? (lang === "roman"
+                          ? `Taaza rates load ho rahe hain… (Pichli rate: Rs ${rates.goldPerTolaPKR.toFixed(2)}/tola — ${rates.lastUpdatedLabel})`
+                          : `Loading live rates… (Previous rate: Rs ${rates.goldPerTolaPKR.toFixed(2)}/tola — ${rates.lastUpdatedLabel})`)
+                        : status === "live"
+                          ? (lang === "roman"
+                            ? `Live rate — updated ${rates.lastUpdatedLabel}. Gold: Rs ${rates.goldPerTolaPKR.toFixed(2)}/tola. Ye international spot price se hisab hai.`
+                            : `Live rate — updated ${rates.lastUpdatedLabel}. Gold: Rs ${rates.goldPerTolaPKR.toFixed(2)}/tola. Calculated from international spot price.`)
+                          : (lang === "roman"
+                            ? `Aakhri available rates (${rates.lastUpdatedLabel}) se dikhaye ja rahe hain. Gold: Rs ${rates.goldPerTolaPKR.toFixed(2)}/tola.`
+                            : `Showing last available rates from ${rates.lastUpdatedLabel}. Gold: Rs ${rates.goldPerTolaPKR.toFixed(2)}/tola.`)}
                 </p>
               </div>
             </div>
@@ -719,11 +716,10 @@ export default function ZakatCalculatorPage() {
                         role="radio"
                         aria-checked={silverUnit === "tola"}
                         onClick={() => setSilverUnit("tola")}
-                        className={`min-h-[34px] px-2.5 py-1 text-xs font-bold rounded-md transition-all cursor-pointer whitespace-nowrap select-none ${
-                          silverUnit === "tola"
-                            ? "bg-primary text-white shadow-xs"
-                            : "text-slate-600 hover:text-primary hover:bg-white/70"
-                        }`}
+                        className={`min-h-[34px] px-2.5 py-1 text-xs font-bold rounded-md transition-all cursor-pointer whitespace-nowrap select-none ${silverUnit === "tola"
+                          ? "bg-primary text-white shadow-xs"
+                          : "text-slate-600 hover:text-primary hover:bg-white/70"
+                          }`}
                       >
                         Tola
                       </button>
@@ -732,11 +728,10 @@ export default function ZakatCalculatorPage() {
                         role="radio"
                         aria-checked={silverUnit === "grams"}
                         onClick={() => setSilverUnit("grams")}
-                        className={`min-h-[34px] px-2.5 py-1 text-xs font-bold rounded-md transition-all cursor-pointer whitespace-nowrap select-none ${
-                          silverUnit === "grams"
-                            ? "bg-primary text-white shadow-xs"
-                            : "text-slate-600 hover:text-primary hover:bg-white/70"
-                        }`}
+                        className={`min-h-[34px] px-2.5 py-1 text-xs font-bold rounded-md transition-all cursor-pointer whitespace-nowrap select-none ${silverUnit === "grams"
+                          ? "bg-primary text-white shadow-xs"
+                          : "text-slate-600 hover:text-primary hover:bg-white/70"
+                          }`}
                       >
                         Grams
                       </button>
@@ -781,18 +776,18 @@ export default function ZakatCalculatorPage() {
                       ? `Aapka darj karda rate: Rs ${silverRateNum.toFixed(2)}/tola (Manual rate).`
                       : `Manual rate: Rs ${silverRateNum.toFixed(2)}/tola. Entered by user.`)
                     : !isOnline
-                    ? `Offline — rates from ${rates.lastUpdatedLabel}. Silver: Rs ${rates.silverPerTolaPKR.toFixed(2)}/tola. Stored locally on device.`
-                    : isFetching
-                    ? (lang === "roman"
-                      ? `Taaza rates load ho rahe hain… (Pichli rate: Rs ${rates.silverPerTolaPKR.toFixed(2)}/tola — ${rates.lastUpdatedLabel})`
-                      : `Loading live rates… (Previous rate: Rs ${rates.silverPerTolaPKR.toFixed(2)}/tola — ${rates.lastUpdatedLabel})`)
-                    : status === "live"
-                    ? (lang === "roman"
-                      ? `Live rate — updated ${rates.lastUpdatedLabel}. Silver: Rs ${rates.silverPerTolaPKR.toFixed(2)}/tola. Ye international spot price se hisab hai.`
-                      : `Live rate — updated ${rates.lastUpdatedLabel}. Silver: Rs ${rates.silverPerTolaPKR.toFixed(2)}/tola. Calculated from international spot price.`)
-                    : (lang === "roman"
-                      ? `Aakhri available rates (${rates.lastUpdatedLabel}) se dikhaye ja rahe hain. Silver: Rs ${rates.silverPerTolaPKR.toFixed(2)}/tola.`
-                      : `Showing last available rates from ${rates.lastUpdatedLabel}. Silver: Rs ${rates.silverPerTolaPKR.toFixed(2)}/tola.`)}
+                      ? `Offline — rates from ${rates.lastUpdatedLabel}. Silver: Rs ${rates.silverPerTolaPKR.toFixed(2)}/tola. Stored locally on device.`
+                      : isFetching
+                        ? (lang === "roman"
+                          ? `Taaza rates load ho rahe hain… (Pichli rate: Rs ${rates.silverPerTolaPKR.toFixed(2)}/tola — ${rates.lastUpdatedLabel})`
+                          : `Loading live rates… (Previous rate: Rs ${rates.silverPerTolaPKR.toFixed(2)}/tola — ${rates.lastUpdatedLabel})`)
+                        : status === "live"
+                          ? (lang === "roman"
+                            ? `Live rate — updated ${rates.lastUpdatedLabel}. Silver: Rs ${rates.silverPerTolaPKR.toFixed(2)}/tola. Ye international spot price se hisab hai.`
+                            : `Live rate — updated ${rates.lastUpdatedLabel}. Silver: Rs ${rates.silverPerTolaPKR.toFixed(2)}/tola. Calculated from international spot price.`)
+                          : (lang === "roman"
+                            ? `Aakhri available rates (${rates.lastUpdatedLabel}) se dikhaye ja rahe hain. Silver: Rs ${rates.silverPerTolaPKR.toFixed(2)}/tola.`
+                            : `Showing last available rates from ${rates.lastUpdatedLabel}. Silver: Rs ${rates.silverPerTolaPKR.toFixed(2)}/tola.`)}
                 </p>
               </div>
             </div>
@@ -882,6 +877,9 @@ export default function ZakatCalculatorPage() {
     </div>
   );
 
+  const liveGoldRate = rates.goldPerTolaPKR > 0 ? rates.goldPerTolaPKR : goldRateNum;
+  const liveSilverRate = rates.silverPerTolaPKR > 0 ? rates.silverPerTolaPKR : silverRateNum;
+
   const resultPanel = (
     <div className="space-y-3">
       <ResultPanel
@@ -900,6 +898,19 @@ export default function ZakatCalculatorPage() {
         onReset={handleReset}
         onExample={handleExample}
       />
+
+      {/* Live Gold & Silver Per-Tola Summary */}
+      <div className="px-3.5 py-2 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-slate-800 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+          <span className="font-bold text-primary">Today&apos;s gold price in Pakistan:</span>
+          <span className="font-extrabold text-amber-950" data-allow-select="true">
+            Rs {formatRupees(liveGoldRate, { prefix: false })}/tola
+          </span>
+        </div>
+        <span className="text-xs text-slate-700 font-semibold">
+          Silver: Rs {formatRupees(liveSilverRate, { prefix: false })}/tola
+        </span>
+      </div>
 
       {/* Live Rate Timestamp / 48-Hour Stale Warning */}
       {isStale ? (
@@ -1079,7 +1090,6 @@ export default function ZakatCalculatorPage() {
     />
   ) : null;
 
-  const liveGoldRate = rates.goldPerTolaPKR > 0 ? rates.goldPerTolaPKR : goldRateNum;
   const faqRateStatusNote = !isOnline
     ? lang === "roman"
       ? ` (Offline — ${rates.lastUpdatedLabel} ka aakhri mahfooz rate dikhaya ja raha hai; internet aane par live rate khud update ho jayega.)`
@@ -1168,6 +1178,16 @@ export default function ZakatCalculatorPage() {
           lang === "roman"
             ? `Aaj Pakistan mein 24-karat sonay ka live rate is page par dikhaya ja raha hai (fi tola, jo bain-ul-aqwami spot price ke mutabiq live update hota hai). Din ke doran rate tabdeel hota rehta hai, is liye is page par mojood figure hamesha aaj ka live rate hota hai — aur sonay par Zakat uski mojooda maliyat ka 2.5% banti hai, bashart-e-ke kul daulat nisab tak pohanch jaye aur ek qamri saal (hawl) guzar chuka ho. Today's 24k gold rate: Rs ${formatRupees(liveGoldRate, { prefix: false })}/tola → Zakat on 1 tola = 2.5% × Rs ${formatRupees(liveGoldRate, { prefix: false })} = Rs ${formatRupees(zakatOn1TolaVal, { prefix: false, showPaisaIfDecimal: true })}.${faqRateStatusNote}`
             : `The 24-karat gold rate in Pakistan today is shown live on this page (per tola, updated from the international spot price). The rate changes through the day, so the figure on this page is always today's live rate — and Zakat on gold is 2.5% of the gold's current value once wealth reaches nisab and one lunar year (hawl) has passed. Today's 24k gold rate: Rs ${formatRupees(liveGoldRate, { prefix: false })}/tola → Zakat on 1 tola = 2.5% × Rs ${formatRupees(liveGoldRate, { prefix: false })} = Rs ${formatRupees(zakatOn1TolaVal, { prefix: false, showPaisaIfDecimal: true })}.${faqRateStatusNote}`,
+      },
+      {
+        question:
+          lang === "roman"
+            ? "Pakistan mein fi tola sonay par kitni Zakat wajib hai?"
+            : "What is the Zakat on gold per tola in Pakistan?",
+        answer:
+          lang === "roman"
+            ? `Sonay par Zakat uski qeemat ka 2.5% hoti hai, is liye fi tola sonay par Zakat aaj ke fi tola rate ka 2.5% banti hai. Is page par mojood live rate (Rs ${formatRupees(liveGoldRate, { prefix: false })}/tola) par yeh Rs ${formatRupees(liveGoldRate * 0.025, { prefix: false })} (fi tola rate ka 2.5%) banti hai. Zakat sirf us waqt wajib hoti hai jab aapki kul zakatable daulat nisab (mili juli daulat ke liye 52.5 tola chandi, ya sirf sona ho to 7.5 tola sona) tak pohanch jaye aur ek qamri saal (hawl) guzar chuka ho — akela 1 tola sona nisab se kam hai, is liye jab tak aapki kul daulat nisab tak na pohanche is par Zakat farz nahi.${faqRateStatusNote}`
+            : `Zakat on gold is 2.5% of the gold's value, so the Zakat on gold per tola is 2.5% of today's per-tola gold price. At the live rate shown on this page (Rs ${formatRupees(liveGoldRate, { prefix: false })}/tola), that is Rs ${formatRupees(liveGoldRate * 0.025, { prefix: false })} (2.5% of the per-tola rate). Zakat is only due when your total zakatable wealth reaches the nisab (the silver nisab of 52.5 tola for mixed wealth, or 7.5 tola of gold if gold is all you hold) and you have held it for a full lunar year (hawl) — one tola on its own is below the gold nisab, so on its own it owes no Zakat unless your combined wealth reaches the nisab.${faqRateStatusNote}`,
       },
       {
         question:
