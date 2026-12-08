@@ -430,6 +430,8 @@ export default function SalaryTaxCalculatorPage() {
           "Aapka employer Income Tax Ordinance ke Section 149 ke teht Finance Act 2026 (Tax Year 2027) ke slabs istemal karte hue har mahine income tax kaat-ta hai. Maslan Rs 150,000 mahana tankhwah par mahana Rs 6,000 (salana Rs 72,000) aur Rs 100,000 mahana par sirf Rs 500 mahana tax kat-ta hai. Apni sahi deduction jan-ne ke liye upar apni mahana tankhwah darj karein.",
         "How is salary tax calculated for 2026-27?":
           "2026-27 ke liye salary tax Finance Act 2026 ke 8 slabs ke mutabiq lagta hai (1 July 2026 se nafiz): Rs 600,000 salana tak 0% tax, aur us se upar ke slabs par 1% se 35% tak tax jabke salaried surcharge khatam kar diya gaya hai. Maslan Rs 200,000 mahana tankhwah par tax Rs 13,000 mahana (Rs 156,000 salana) banta hai. Upar calculator har slab ki tafseel dikhata hai.",
+        "Is this an income tax calculator for 2026-27?":
+          "Jee haan. Ye page Pakistan mein salaried afraad ke liye income tax calculator 2026-27 ka kaam karta hai. Is mein FBR ke official salary slabs (Section 149, Finance Act 2026, Tax Year 2027) istemal hote hain — kul 8 slabs, aur saal ke Rs 600,000 tak koi tax nahi. Apni monthly gross salary likhein aur annual income tax, monthly tax deduction aur take-home pay foran dekhein. Misal ke tor par Rs 100,000 mahana salary (saal ke Rs 1,200,000) par saal ka tax Rs 6,000 banta hai, yani har mahine Rs 500 katte hain. Ye calculator sirf salary income ke liye hai — business, rental aur freelance income par alag rates lagte hain, wo yahan shamil nahi.",
       };
       if (lang === "roman" && romanAnswers[faq.question]) {
         return {

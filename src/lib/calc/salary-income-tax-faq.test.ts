@@ -22,8 +22,8 @@ describe("Salary Page SEO — Exact phrase 'income tax calculator Pakistan' in F
     expect(res.annualTax).toBe(6000);
   });
 
-  it("Row 3: Reworded FAQ keeps position 6 and adds 'income tax calculator' once in Q + once in A only", () => {
-    expect(salaryPageContent.faqs).toHaveLength(8);
+  it("Row 3: Keeps position 6 FAQ intact and keeps 'income tax calculator' confined to FAQs #6 and #9", () => {
+    expect(salaryPageContent.faqs).toHaveLength(9);
     const faq = salaryPageContent.faqs[5];
     expect(faq.question).toBe("Is this an income tax calculator for Pakistan?");
     expect(faq.answer).toBe(
@@ -32,7 +32,7 @@ describe("Salary Page SEO — Exact phrase 'income tax calculator Pakistan' in F
     expect(countIncomeTaxCalculator(faq.question)).toBe(1);
     expect(countIncomeTaxCalculator(faq.answer)).toBe(1);
 
-    // Ensure phrase appears nowhere else in salaryPageContent
+    // Ensure phrase appears only in FAQs #6 and #9 within salaryPageContent
     const allContentStrings = [
       salaryPageContent.title,
       salaryPageContent.metaDescription,
@@ -52,7 +52,7 @@ describe("Salary Page SEO — Exact phrase 'income tax calculator Pakistan' in F
       salaryPageContent.disclaimer,
       ...salaryPageContent.faqs.flatMap((f) => [f.question, f.answer]),
     ].join("\n");
-    expect(countIncomeTaxCalculator(allContentStrings)).toBe(2);
+    expect(countIncomeTaxCalculator(allContentStrings)).toBe(4);
   });
 
   it("Row 4: Homepage and Salary titles remain unchanged", () => {
@@ -102,7 +102,7 @@ describe("Salary Page SEO — Exact phrase 'income tax calculator Pakistan' in F
     expect(res.zakatDue).toBe(12500);
   });
 
-  it("Row 8: All 7 other Salary FAQs remain unchanged", () => {
+  it("Row 8: All 8 other Salary FAQs remain unchanged and P90 FAQ is 9th", () => {
     const qs = salaryPageContent.faqs.map((f) => f.question);
     expect(qs).toEqual([
       "50,000 salary par tax hai?",
@@ -113,6 +113,7 @@ describe("Salary Page SEO — Exact phrase 'income tax calculator Pakistan' in F
       "Is this an income tax calculator for Pakistan?",
       "How much tax is deducted from my salary every month in Pakistan?",
       "How is salary tax calculated for 2026-27?",
+      "Is this an income tax calculator for 2026-27?",
     ]);
   });
 });
