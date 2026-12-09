@@ -131,6 +131,16 @@ const nextConfig: NextConfig = {
       destination: "/salary-tax-calculator",
       permanent: true,
     },
+    {
+      source: "/capital-gains-tax-calculator",
+      destination: "/property-tax-calculator",
+      permanent: true,
+    },
+    {
+      source: "/pta-tax-calculator",
+      destination: "/",
+      permanent: true,
+    },
   ],
   headers: async () => [
     {
