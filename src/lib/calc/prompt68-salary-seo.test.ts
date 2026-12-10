@@ -25,7 +25,7 @@ describe("Prompt 68 — Salary Tax Page SEO with Trending Keywords", () => {
 
   it("Tests 4 & 5: Preserves all 6 old FAQs and adds the exact new FAQs", () => {
     const qs = calculatorPages.salary.faqs.map((f) => f.question);
-    expect(qs).toHaveLength(9);
+    expect(qs).toHaveLength(10);
     expect(qs).toContain("50,000 salary par tax hai?");
     expect(qs).toContain("Tax year 2026-27 kab se shuru hua?");
     expect(qs).toContain("Surcharge khatam hua?");

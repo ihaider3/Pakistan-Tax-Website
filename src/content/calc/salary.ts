@@ -88,6 +88,11 @@ export const salaryPageContent: CalculatorPageContent = {
       answer:
         "Yes. This page works as an income tax calculator 2026-27 for salaried individuals in Pakistan. It uses the official FBR salary slabs under Section 149 (Finance Act 2026, Tax Year 2027) — 8 slabs, with no tax up to Rs 600,000 a year. Enter your monthly gross salary to see your annual income tax, your monthly tax deduction and your take-home pay. For example, a salary of Rs 100,000 a month (Rs 1,200,000 a year) pays Rs 6,000 tax for the year, which is Rs 500 deducted per month. This calculator covers salary income only — business, rental and freelance income are taxed under different rates and are not included here.",
     },
+    {
+      question: "Can I use this as an income tax calculator 2025-26 Pakistan?",
+      answer:
+        "Yes. This page works as a salary tax calculator 2025-26 Pakistan as well as for the current year: select 2025-26 in the Tax Year option above and enter your monthly or annual gross salary, and the calculator applies that year's salaried slabs and shows the tax, take-home pay and slab breakdown for 2025-26. Leave the Tax Year on 2026-27 if you want the current year's deduction. The two years use different slabs, so always check which tax year is selected before comparing figures with a payslip or an FBR notice.",
+    },
   ],
   source: "Federal Board of Revenue (FBR)",
   sourceDocument: "Finance Act 2026, FBR Withholding Tax Rate Card TY2027, Section 149",
