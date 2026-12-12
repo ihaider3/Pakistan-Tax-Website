@@ -141,6 +141,20 @@ const nextConfig: NextConfig = {
       destination: "/",
       permanent: true,
     },
+    ...[
+      "/age-calculator",
+      "/percentage-calculator",
+      "/business-days-calculator",
+      "/date-duration-calculator",
+      "/future-value-calculator",
+      "/vehicle-loan-calculator",
+      "/time-duration-calculator",
+      "/compound-interest-calculator",
+    ].map((source) => ({
+      source,
+      destination: "/",
+      permanent: true,
+    })),
   ],
   headers: async () => [
     {
