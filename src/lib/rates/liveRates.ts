@@ -29,10 +29,35 @@ export const CURRENCY_API_URL = "https://open.er-api.com/v6/latest/USD";
 
 export const RATES_CACHE_KEY = "live-rates";
 export const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes cache
+export const CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000; // 24 hours max fallback cache age when bundled exists
 
 export interface CachePayload {
   data: LiveRatesData;
   cachedAt: number; // timestamp ms
+}
+
+/**
+ * Parse an ISO date string to UTC milliseconds, returning 0 if invalid.
+ */
+export function parseTimestampMs(iso?: string): number {
+  if (!iso) return 0;
+  const ms = Date.parse(iso);
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+/**
+ * Return a normalized copy of bundled rates.json with fallback flags.
+ */
+export function getBundledRates(): LiveRatesData {
+  const bundledTs = parseTimestampMs(ratesData.lastUpdated);
+  const pkt = bundledTs > 0 ? formatPKTLabel(new Date(bundledTs)) : null;
+  return {
+    ...ratesData,
+    lastUpdatedLabel: ratesData.lastUpdatedLabel || pkt?.label || ratesData.lastUpdated,
+    isLive: false,
+    isCached: false,
+    isFallback: true,
+  };
 }
 
 /**
@@ -108,7 +133,13 @@ export function validateRateValues(
 /**
  * Read cached rates from localStorage if present.
  */
-export function getCachedRates(): { data: LiveRatesData; cachedAt: number; isFresh: boolean } | null {
+export function getCachedRates(): {
+  data: LiveRatesData;
+  cachedAt: number;
+  timestampMs: number;
+  isFresh: boolean;
+  isExpired24h: boolean;
+} | null {
   if (typeof window === "undefined" || !window.localStorage) return null;
   try {
     const raw = window.localStorage.getItem(RATES_CACHE_KEY);
@@ -116,17 +147,46 @@ export function getCachedRates(): { data: LiveRatesData; cachedAt: number; isFre
     const parsed: CachePayload = JSON.parse(raw);
     if (!parsed || !parsed.data || typeof parsed.data.goldPerTolaPKR !== "number") return null;
 
-    const ageMs = Date.now() - (parsed.cachedAt || 0);
-    const isFresh = ageMs < CACHE_TTL_MS;
+    const cachedAtMs =
+      typeof parsed.cachedAt === "number" && Number.isFinite(parsed.cachedAt)
+        ? parsed.cachedAt
+        : 0;
+    const dataUpdatedMs = parseTimestampMs(parsed.data.lastUpdated);
+    const isBundledCacheEntry = Boolean(parsed.data.isFallback);
+    const timestampMs = isBundledCacheEntry
+      ? dataUpdatedMs || cachedAtMs
+      : Math.max(cachedAtMs, dataUpdatedMs);
+
+    if (timestampMs <= 0) return null;
+
+    const ageMs = Math.max(0, Date.now() - timestampMs);
+    const isFresh = !isBundledCacheEntry && ageMs < CACHE_TTL_MS;
+    const isExpired24h = ageMs > CACHE_MAX_AGE_MS;
+
+    let normalizedData = parsed.data;
+    if (
+      !isBundledCacheEntry &&
+      (cachedAtMs > dataUpdatedMs + 60_000 || !parsed.data.lastUpdatedLabel)
+    ) {
+      const pkt = formatPKTLabel(new Date(timestampMs));
+      normalizedData = {
+        ...parsed.data,
+        lastUpdated: pkt.iso,
+        lastUpdatedLabel: pkt.label,
+      };
+    }
 
     return {
       data: {
-        ...parsed.data,
-        isCached: true,
+        ...normalizedData,
+        isCached: !isBundledCacheEntry,
         isLive: isFresh,
+        isFallback: isBundledCacheEntry,
       },
-      cachedAt: parsed.cachedAt,
+      cachedAt: cachedAtMs || timestampMs,
+      timestampMs,
       isFresh,
+      isExpired24h,
     };
   } catch {
     return null;
@@ -136,12 +196,15 @@ export function getCachedRates(): { data: LiveRatesData; cachedAt: number; isFre
 /**
  * Save rates to localStorage cache.
  */
-export function saveCachedRates(data: LiveRatesData): void {
+export function saveCachedRates(data: LiveRatesData, cachedAtMs?: number): void {
   if (typeof window === "undefined" || !window.localStorage) return;
   try {
     const payload: CachePayload = {
       data,
-      cachedAt: Date.now(),
+      cachedAt:
+        typeof cachedAtMs === "number" && Number.isFinite(cachedAtMs) && cachedAtMs > 0
+          ? cachedAtMs
+          : Date.now(),
     };
     window.localStorage.setItem(RATES_CACHE_KEY, JSON.stringify(payload));
   } catch {
@@ -150,25 +213,49 @@ export function saveCachedRates(data: LiveRatesData): void {
 }
 
 /**
- * Get the initial fallback rates:
- * Priority: Fresh Cache -> Any Cache -> Bundled rates.json
+ * Resolve the best fallback between localStorage cache and bundled rates.json.
+ * Newest-wins: never return a cached rate older than (or equal to) bundled rates.json,
+ * and never use cached rates older than 24 hours when bundled rates exist.
  */
-export function getInitialRates(): { data: LiveRatesData; status: "live" | "cached" | "fallback" } {
+export function resolveFallbackRates(
+  options: { refreshCache?: boolean } = {}
+): { data: LiveRatesData; status: "live" | "cached" | "fallback" } {
+  const bundled = getBundledRates();
+  const bundledTs = parseTimestampMs(bundled.lastUpdated);
   const cached = getCachedRates();
-  if (cached) {
+
+  if (!cached) {
     return {
-      data: cached.data,
-      status: cached.isFresh ? "live" : "cached",
+      data: bundled,
+      status: "fallback",
+    };
+  }
+
+  const cacheIsExpired = bundledTs > 0 && cached.isExpired24h;
+  const bundledIsNewerOrSame = bundledTs > 0 && cached.timestampMs <= bundledTs;
+
+  if (cacheIsExpired || bundledIsNewerOrSame || cached.data.isFallback) {
+    if (options.refreshCache && (cacheIsExpired || bundledIsNewerOrSame)) {
+      saveCachedRates(bundled, bundledTs > 0 ? bundledTs : Date.now());
+    }
+    return {
+      data: bundled,
+      status: "fallback",
     };
   }
 
   return {
-    data: {
-      ...ratesData,
-      isFallback: true,
-    },
-    status: "fallback",
+    data: cached.data,
+    status: cached.isFresh ? "live" : "cached",
   };
+}
+
+/**
+ * Get the initial fallback rates:
+ * Priority: Fresh Cache (> bundled) -> Newest non-expired Cache (> bundled) -> Bundled rates.json
+ */
+export function getInitialRates(): { data: LiveRatesData; status: "live" | "cached" | "fallback" } {
+  return resolveFallbackRates({ refreshCache: true });
 }
 
 /**

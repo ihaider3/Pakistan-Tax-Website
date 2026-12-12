@@ -4,9 +4,12 @@ import {
   getCachedRates,
   saveCachedRates,
   getInitialRates,
+  resolveFallbackRates,
+  parseTimestampMs,
   formatPKTLabel,
   RATES_CACHE_KEY,
   CACHE_TTL_MS,
+  CACHE_MAX_AGE_MS,
   LiveRatesData,
 } from "./liveRates";
 import ratesData from "@/data/rates.json";
@@ -126,31 +129,121 @@ describe("Prompt 30 — Live Rates & Fallback System", () => {
   });
 
   it("Prompt 56: Fallback status is never marked 'live' and expired cache is properly identified", () => {
-    // 1. Fresh cache -> status live
-    const freshData: LiveRatesData = {
-      ...ratesData,
-      goldPerTolaPKR: 370000,
-      silverPerTolaPKR: 4400,
-    };
-    saveCachedRates(freshData);
-    const freshInit = getInitialRates();
-    expect(freshInit.status).toBe("live");
+    vi.useFakeTimers();
+    try {
+      const bundledMs = parseTimestampMs(ratesData.lastUpdated);
+      // Run at bundled + 6h so 2h-old cache is still newer than bundled and < 24h max age
+      vi.setSystemTime(new Date(bundledMs + 6 * 3600 * 1000));
 
-    // 2. Expired cache (e.g. 2 hours old) -> status cached, NOT live
-    const twoHoursAgo = Date.now() - 2 * 3600 * 1000;
+      // 1. Fresh cache -> status live
+      const freshData: LiveRatesData = {
+        ...ratesData,
+        goldPerTolaPKR: 370000,
+        silverPerTolaPKR: 4400,
+      };
+      saveCachedRates(freshData);
+      const freshInit = getInitialRates();
+      expect(freshInit.status).toBe("live");
+
+      // 2. Expired cache (2 hours old, newer than bundled) -> status cached, NOT live
+      const twoHoursAgo = Date.now() - 2 * 3600 * 1000;
+      window.localStorage.setItem(
+        RATES_CACHE_KEY,
+        JSON.stringify({ data: freshData, cachedAt: twoHoursAgo })
+      );
+      const expiredInit = getInitialRates();
+      expect(expiredInit.status).toBe("cached");
+      expect(expiredInit.status).not.toBe("live");
+
+      // 3. Clear cache -> status fallback
+      window.localStorage.clear();
+      const fallbackInit = getInitialRates();
+      expect(fallbackInit.status).toBe("fallback");
+      expect(fallbackInit.status).not.toBe("live");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("Newest-wins & 24h expiry: stale cache older than bundled is never returned and is overwritten", () => {
+    const stale6Dec: LiveRatesData = {
+      ...ratesData,
+      goldPerTolaPKR: 392898,
+      silverPerTolaPKR: 4798,
+      nisabSilverPKR: 251918,
+      lastUpdated: "2026-12-06T21:01:00+05:00",
+      lastUpdatedLabel: "6 Dec 2026, 21:01 PKT",
+    };
+    const staleMs = Date.parse("2026-12-06T21:01:00+05:00");
     window.localStorage.setItem(
       RATES_CACHE_KEY,
-      JSON.stringify({ data: freshData, cachedAt: twoHoursAgo })
+      JSON.stringify({ data: stale6Dec, cachedAt: staleMs })
     );
-    const expiredInit = getInitialRates();
-    expect(expiredInit.status).toBe("cached");
-    expect(expiredInit.status).not.toBe("live");
 
-    // 3. Clear cache -> status fallback
-    window.localStorage.clear();
-    const fallbackInit = getInitialRates();
-    expect(fallbackInit.status).toBe("fallback");
-    expect(fallbackInit.status).not.toBe("live");
+    const resolved = resolveFallbackRates({ refreshCache: true });
+    expect(resolved.status).toBe("fallback");
+    expect(resolved.data.goldPerTolaPKR).toBe(ratesData.goldPerTolaPKR);
+    expect(resolved.data.lastUpdatedLabel).toBe(ratesData.lastUpdatedLabel);
+
+    // Cache in localStorage must now be overwritten with bundled rates (and NOT marked 15-min live fresh)
+    const rawAfter = JSON.parse(window.localStorage.getItem(RATES_CACHE_KEY)!);
+    expect(rawAfter.data.goldPerTolaPKR).toBe(ratesData.goldPerTolaPKR);
+    expect(rawAfter.cachedAt).toBe(parseTimestampMs(ratesData.lastUpdated));
+  });
+
+  it("Newest-wins: cache > 24h old is ignored in favor of bundled even if bundled is also > 24h old", () => {
+    vi.useFakeTimers();
+    try {
+      const bundledMs = parseTimestampMs(ratesData.lastUpdated);
+      // Set clock 72 hours after bundled, and cache 25 hours ago (still newer than 72h bundled, but > 24h old)
+      vi.setSystemTime(new Date(bundledMs + 72 * 3600 * 1000));
+      const cache25hAgo = Date.now() - (CACHE_MAX_AGE_MS + 3600 * 1000);
+      const pkt = formatPKTLabel(new Date(cache25hAgo));
+      window.localStorage.setItem(
+        RATES_CACHE_KEY,
+        JSON.stringify({
+          data: { ...ratesData, goldPerTolaPKR: 405000, lastUpdated: pkt.iso, lastUpdatedLabel: pkt.label },
+          cachedAt: cache25hAgo,
+        })
+      );
+
+      const resolved = resolveFallbackRates({ refreshCache: true });
+      expect(resolved.status).toBe("fallback");
+      expect(resolved.data.goldPerTolaPKR).toBe(ratesData.goldPerTolaPKR);
+      expect(resolved.data.lastUpdatedLabel).toBe(ratesData.lastUpdatedLabel);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("Newest-wins (TRAP): valid cache newer than bundled (gold Rs 400,000) beats bundled", () => {
+    vi.useFakeTimers();
+    try {
+      const bundledMs = parseTimestampMs(ratesData.lastUpdated);
+      vi.setSystemTime(new Date(bundledMs + 4 * 3600 * 1000));
+      // 20 minutes ago: past 15-min TTL (so status = "cached"), under 24h max, newer than bundled
+      const recentMs = Date.now() - 20 * 60 * 1000;
+      const pkt = formatPKTLabel(new Date(recentMs));
+      window.localStorage.setItem(
+        RATES_CACHE_KEY,
+        JSON.stringify({
+          data: {
+            ...ratesData,
+            goldPerTolaPKR: 400000,
+            lastUpdated: pkt.iso,
+            lastUpdatedLabel: pkt.label,
+          },
+          cachedAt: recentMs,
+        })
+      );
+
+      const resolved = resolveFallbackRates({ refreshCache: true });
+      expect(resolved.status).toBe("cached");
+      expect(resolved.data.goldPerTolaPKR).toBe(400000);
+      expect(resolved.data.lastUpdatedLabel).toBe(pkt.label);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

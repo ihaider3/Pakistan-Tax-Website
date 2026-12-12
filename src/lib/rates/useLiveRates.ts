@@ -4,7 +4,9 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import ratesData from "@/data/rates.json";
 import {
   LiveRatesData,
+  getBundledRates,
   getCachedRates,
+  resolveFallbackRates,
   fetchLiveRates,
 } from "./liveRates";
 
@@ -12,10 +14,7 @@ export type RatesStatus = "live" | "cached" | "fallback";
 
 export function useLiveRates() {
   // Initialize synchronously from bundled rates.json so SSR & first paint match with 0ms block and zero hydration mismatch
-  const [rates, setRates] = useState<LiveRatesData>(() => ({
-    ...ratesData,
-    isFallback: true,
-  }));
+  const [rates, setRates] = useState<LiveRatesData>(() => getBundledRates());
   const [status, setStatus] = useState<RatesStatus>("fallback");
   const [isFetching, setIsFetching] = useState<boolean>(false);
   const fetchedRef = useRef<boolean>(false);
@@ -25,11 +24,12 @@ export function useLiveRates() {
   const fetchRates = useCallback(async (force: boolean = false) => {
     if (typeof window === "undefined") return;
 
-    // Check cache freshness unless forced
+    // Check cache freshness (and ensure cache is newer than bundled) unless forced
     if (!force) {
       const cached = getCachedRates();
-      if (cached && cached.isFresh) {
-        setRates(cached.data);
+      const resolved = resolveFallbackRates({ refreshCache: true });
+      if (resolved.status === "live" && cached && cached.isFresh) {
+        setRates(resolved.data);
         setStatus("live");
         setIsFetching(false);
         return;
@@ -43,17 +43,15 @@ export function useLiveRates() {
         setRates(result.data);
         setStatus("live");
       } else {
-        // Fallback to whatever cached or bundled rates are available
-        const cached = getCachedRates();
-        if (cached) {
-          setRates(cached.data);
-          setStatus("cached");
-        } else {
-          setStatus("fallback");
-        }
+        // Fallback to newest non-expired cache or bundled rates.json
+        const fallback = resolveFallbackRates({ refreshCache: true });
+        setRates(fallback.data);
+        setStatus(fallback.status);
       }
     } catch {
-      setStatus("fallback");
+      const fallback = resolveFallbackRates({ refreshCache: true });
+      setRates(fallback.data);
+      setStatus(fallback.status);
     } finally {
       setIsFetching(false);
     }
@@ -63,13 +61,13 @@ export function useLiveRates() {
     if (fetchedRef.current) return;
     fetchedRef.current = true;
 
-    // Apply any cached rates immediately, then background-refresh if stale or missing
-    const cached = getCachedRates();
-    if (cached) {
-      setRates(cached.data);
-      setStatus(cached.isFresh ? "live" : "cached");
-    }
-    if (!cached || !cached.isFresh) {
+    // Resolve newest non-expired rates immediately, wiping stale cache if bundled is newer
+    const initial = resolveFallbackRates({ refreshCache: true });
+    setRates(initial.data);
+    setStatus(initial.status);
+    ratesRef.current = initial.data;
+
+    if (initial.status !== "live") {
       fetchRates(false);
     } else {
       setIsFetching(false);
