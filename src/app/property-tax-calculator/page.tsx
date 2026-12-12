@@ -405,9 +405,26 @@ export default function PropertyTaxCalculatorPage() {
     </section>
   );
 
+  const dynamicContent = {
+    ...content,
+    faqs: content.faqs.map((faq) => {
+      const romanAnswers: Record<string, string> = {
+        "Does this property tax calculator work for Punjab and Lahore property?":
+          "Ji haan — ye page property tax calculator Punjab aur property tax calculator Lahore ke tor par federal FBR advance tax ke liye kaam karta hai, kyunke section 236C (seller) aur 236K (buyer) ke rates poore Pakistan mein ek jaisay hain, Punjab aur Lahore samait: filer seller 2.75%, non-filer seller 11.5%; filer buyer 1.25%, non-filer buyer property value ke hisab se 10.5% se 18.5%. Property value likhein (FBR valuation ya sale price, jo zyada ho) aur dono taraf filer ya non-filer select karein. Punjab stamp duty, registration fee aur Capital Value Tax (CVT) jaisay provincial charges alag hain, har soobay aur district mein mukhtalif hotay hain, aur is calculator mein shamil NAHI hain — registration se pehle apne local sub-registrar office se confirm kar lein.",
+      };
+      if (lang === "roman" && romanAnswers[faq.question]) {
+        return {
+          question: faq.question,
+          answer: romanAnswers[faq.question],
+        };
+      }
+      return faq;
+    }),
+  };
+
   return (
     <CalculatorShell
-      content={content}
+      content={dynamicContent}
       calculatorInputs={calculatorInputs}
       resultPanel={resultPanel}
       calculatorHistory={

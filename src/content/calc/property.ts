@@ -79,6 +79,11 @@ export const propertyPageContent: CalculatorPageContent = {
       answer:
         "A non-filer pays much more than a filer. On a property worth Rs 10,000,000, a non-filer buyer pays 10.5% under Section 236K — Rs 1,050,000 — on properties up to Rs 50,000,000 (rising to 14.5% between Rs 50–100 million and 18.5% above Rs 100 million), while a filer buyer pays only 1.25%, Rs 125,000. A non-filer seller pays 11.5% under Section 236C — Rs 1,150,000 on Rs 10,000,000 — while a filer seller pays 2.75%, Rs 275,000. Use the calculator above to compare filer vs non-filer for your exact amount.",
     },
+    {
+      question: "Does this property tax calculator work for Punjab and Lahore property?",
+      answer:
+        "Yes — this page works as a property tax calculator Punjab and property tax calculator Lahore for the federal FBR advance taxes, because sections 236C (seller) and 236K (buyer) apply at the same rates all over Pakistan, including Punjab and Lahore: filer seller 2.75%, non-filer seller 11.5%; filer buyer 1.25%, non-filer buyer 10.5% to 18.5% depending on property value. Enter the property value (FBR valuation or sale price, whichever is higher) and select filer or non-filer for each side. Provincial charges such as Punjab stamp duty, registration fee and Capital Value Tax (CVT) are separate, vary by province and district, and are NOT included in this calculator — confirm those with your local sub-registrar office before registration.",
+    },
   ],
   source: "Federal Board of Revenue (FBR)",
   sourceDocument: "Finance Act 2026, FBR Withholding Tax Rate Card TY2027, Sections 236C & 236K",

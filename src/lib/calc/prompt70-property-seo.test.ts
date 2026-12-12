@@ -29,7 +29,7 @@ describe("Prompt 70 — Property Tax Page SEO Audit + Non-Filer FAQ", () => {
 
   it("Tests 5 & 6: Preserves all 6 existing FAQs and adds the verified non-filer FAQ", () => {
     const qs = calculatorPages.property.faqs.map((f) => f.question);
-    expect(qs).toHaveLength(7);
+    expect(qs).toHaveLength(8);
     expect(qs).toContain("236C aur 236K mein farq?");
     expect(qs).toContain("Filer banne se kitni bachat?");
     expect(qs).toContain("Provincial fees kyun nahi hain?");
