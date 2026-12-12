@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/Breadcrumb";
 import { siteConfig } from "@/content/pages";
@@ -38,8 +39,21 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicyPage() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Privacy Policy — CalculationHub | 100% Client-Side",
+    url: `${siteUrl}/privacy-policy`,
+    inLanguage: "en-PK",
+    isPartOf: { "@id": `${siteUrl}/#website` },
+  };
+
   return (
     <div className="max-w-[800px] mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       <Breadcrumb items={[{ label: "Privacy Policy", href: "/privacy-policy" }]} />
       <div>
         <span className="text-xs font-bold text-accent uppercase tracking-widest bg-accent-soft px-2.5 py-1 rounded-full border border-accent/20">
@@ -107,9 +121,9 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-xl font-bold text-primary">5. Contacting Us</h2>
           <p>
             If you have questions regarding this privacy policy or our technical architecture, please reach out via our{" "}
-            <a href="/contact" className="text-accent font-semibold hover:underline">
+            <Link href="/contact" prefetch={false} className="text-accent font-semibold hover:underline">
               Contact Page
-            </a>
+            </Link>
             .
           </p>
         </section>

@@ -42,6 +42,7 @@ describe("Full Site SEO, Hydration, Accessibility & Performance Optimization", (
     expect(read("src/app/about/page.tsx")).toContain('"@type": "AboutPage"');
     expect(read("src/app/contact/page.tsx")).toContain('"@type": "ContactPage"');
     expect(read("src/app/disclaimer/page.tsx")).toContain('"@type": "WebPage"');
+    expect(read("src/app/privacy-policy/page.tsx")).toContain('"@type": "WebPage"');
     expect(read("src/app/methodology/page.tsx")).toContain('"@type": "WebPage"');
   });
 });
