@@ -119,7 +119,7 @@ describe("Language Toggle & 21 Regression Numbers Audit", () => {
       "Ye calculator aapki mahana tankhwah par FBR ke Tax Year 2026–27 ke slabs ke mutabiq tax nikalta hai. Agar aapki salana tankhwah Rs 600,000 se kam hai, to koi tax nahi lagta. Tax slab ke hisab se lagta hai aur aapki take-home tankhwah foran samne aa jati hai."
     );
     expect(p.salary.englishIntro).toBe(
-      "This calculator works out the tax on your monthly salary using FBR's Tax Year 2026–27 slabs. If your annual salary is below Rs 600,000, no tax applies. Tax is charged slab by slab, and your take-home salary appears instantly."
+      "Use this FBR salary tax calculator Pakistan 2026-27 to compute monthly withholding tax and net take-home pay under Section 149 (Finance Act 2026). Annual salary up to Rs 600,000 (Rs 50,000/month) is tax-free at 0%, the salaried surcharge is abolished for TY2027, and you can switch to Tax Year 2025-26 above whenever reviewing prior-year payslips."
     );
 
     expect(p.zakat.romanUrduIntro).toBe(
