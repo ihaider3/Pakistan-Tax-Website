@@ -140,7 +140,7 @@ describe("Language Toggle & 21 Regression Numbers Audit", () => {
       "Is tool se aap kisi bhi raqam par 18% General Sales Tax (GST) shamil ya nikaal sakte hain. Agar aapko invoice ki kul raqam maloom hai, to 'Remove GST' select kar ke asal qeemat aur tax alag alag dekh sakte hain."
     );
     expect(p.gst.englishIntro).toBe(
-      "With this tool you can add or remove 18% General Sales Tax (GST) from any amount. If you know the total invoice amount, choose 'Remove GST' to see the base price and the tax separately."
+      "With this Pakistan sales tax calculator you can add 18% GST to a base amount, extract embedded GST from an inclusive invoice, apply custom tax rates, or toggle the 4% further tax under Section 3(1A) for unregistered buyers."
     );
 
     expect(p.fitrana.romanUrduIntro).toBe(
