@@ -19,7 +19,7 @@ import {
 import { formatRupees } from "@/lib/calc/money";
 import { buildWhatsAppText } from "@/lib/summary";
 import { buildUshrSummaryData } from "@/lib/summary/builders";
-import CalculatorHistory from "@/components/CalculatorHistory";
+import CalculatorHistory from "@/components/LazyCalculatorHistory";
 import { useCalculatorHistory } from "@/lib/history/useCalculatorHistory";
 
 interface UshrInputs {

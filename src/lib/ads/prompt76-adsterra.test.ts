@@ -27,7 +27,7 @@ describe("P76 Adsterra Non-Disturbing Ads Integration", () => {
     // Native Banner (Code 1)
     expect(slotSrc).toContain("https://bauval.org/21/5d4ed0569885a33269e9601cab147930");
     expect(slotSrc).toContain("container-5d4ed0569885a33269e9601cab147930");
-    expect(slotSrc).toContain('"fetchpriority", "high"');
+    expect(slotSrc).toContain('"fetchpriority", "low"');
     expect(slotSrc).toContain('"data-cfasync", "false"');
 
     // Banner 300x250 (Code 2)
