@@ -4,14 +4,14 @@ import { siteUrl } from "@/config/site";
 export const metadata: Metadata = {
   title: "GST Calculator Pakistan — 18% Sales Tax | CalculationHub",
   description:
-    "Calculate 18% federal GST on goods in Pakistan with integer paisa precision. Easily add or remove GST and view clear tax-exclusive and total invoice amounts.",
+    "Free GST calculator Pakistan — add or remove 18% sales tax from any amount with this sales tax calculator. Instant tax-exclusive price, tax amount & total.",
   alternates: {
     canonical: `${siteUrl}/gst-calculator`,
   },
   openGraph: {
     title: "GST Calculator Pakistan — 18% Sales Tax | CalculationHub",
     description:
-      "Calculate 18% federal GST on goods in Pakistan with integer paisa precision. Easily add or remove GST and view clear tax-exclusive and total invoice amounts.",
+      "Free GST calculator Pakistan — add or remove 18% sales tax from any amount with this sales tax calculator. Instant tax-exclusive price, tax amount & total.",
     url: `${siteUrl}/gst-calculator`,
     type: "website",
     siteName: "CalculationHub",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "GST Calculator Pakistan — 18% Sales Tax | CalculationHub",
     description:
-      "Calculate 18% federal GST on goods in Pakistan with integer paisa precision. Easily add or remove GST and view clear tax-exclusive and total invoice amounts.",
+      "Free GST calculator Pakistan — add or remove 18% sales tax from any amount with this sales tax calculator. Instant tax-exclusive price, tax amount & total.",
     images: ["/images/og-share-1200x630.png"],
   },
 };

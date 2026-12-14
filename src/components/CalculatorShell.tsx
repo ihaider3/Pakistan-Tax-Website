@@ -81,10 +81,17 @@ export default function CalculatorShell({
   const webAppSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
+    "@id": `${siteUrl}/${content.slug}#webapplication`,
     name: content.h1,
+    description: content.metaDescription,
     url: `${siteUrl}/${content.slug}`,
+    inLanguage: "en-PK",
     applicationCategory: "FinanceApplication",
     operatingSystem: "All",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    publisher: { "@id": `${siteUrl}/#organization` },
     offers: {
       "@type": "Offer",
       price: "0",

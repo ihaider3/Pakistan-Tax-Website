@@ -100,6 +100,21 @@ const structuredData = {
       telephone: "+92-331-2018512",
     },
     {
+      "@type": "ItemList",
+      "@id": `${siteUrl}/#calculators`,
+      name: "Free Pakistan Tax, Zakat & Financial Calculators",
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      numberOfItems: 6,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Salary Tax Calculator Pakistan 2026-27", url: `${siteUrl}/salary-tax-calculator` },
+        { "@type": "ListItem", position: 2, name: "Zakat Calculator Pakistan", url: `${siteUrl}/zakat-calculator` },
+        { "@type": "ListItem", position: 3, name: "Property Tax Calculator Pakistan 236C 236K", url: `${siteUrl}/property-tax-calculator` },
+        { "@type": "ListItem", position: 4, name: "GST Calculator Pakistan — 18% Sales Tax", url: `${siteUrl}/gst-calculator` },
+        { "@type": "ListItem", position: 5, name: "Fitrana Calculator 2026 Pakistan", url: `${siteUrl}/fitrana-calculator` },
+        { "@type": "ListItem", position: 6, name: "Ushr Calculator Pakistan — Zakat on Crops", url: `${siteUrl}/ushr-calculator` },
+      ],
+    },
+    {
       "@type": "FAQPage",
       "@id": `${siteUrl}/#faq`,
       mainEntity: [

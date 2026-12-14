@@ -4,7 +4,7 @@ export const salaryPageContent: CalculatorPageContent = {
   slug: "salary-tax-calculator",
   title: "Salary Tax Calculator Pakistan 2026-27 | CalculationHub",
   metaDescription:
-    "Calculate Pakistan salary tax 2026-27 with official FBR slabs — monthly tax deduction, annual tax & take-home pay, with full slab breakdown.",
+    "Free salary tax calculator Pakistan 2026-27 — calculate income tax on salary with official FBR slabs, monthly deduction, annual tax & take-home pay.",
   h1: "Salary Tax Calculator Pakistan 2026-27",
   keywords: [
     "salary tax calculator pakistan 2026-27",

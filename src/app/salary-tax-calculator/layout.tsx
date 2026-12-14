@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { siteUrl } from "@/config/site";
 
 const salaryDescription =
-  "Calculate Pakistan salary tax 2026-27 with official FBR slabs — monthly tax deduction, annual tax & take-home pay, with full slab breakdown.";
+  "Free salary tax calculator Pakistan 2026-27 — calculate income tax on salary with official FBR slabs, monthly deduction, annual tax & take-home pay.";
 
 export const metadata: Metadata = {
   title: "Salary Tax Calculator Pakistan 2026-27 | CalculationHub",

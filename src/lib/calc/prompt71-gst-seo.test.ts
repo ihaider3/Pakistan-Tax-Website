@@ -15,7 +15,7 @@ describe("Prompt 71 — GST Page SEO Audit + Content Gap", () => {
       'title: "GST Calculator Pakistan — 18% Sales Tax | CalculationHub"'
     );
     expect(layoutContent).toContain(
-      "Calculate 18% federal GST on goods in Pakistan with integer paisa precision. Easily add or remove GST and view clear tax-exclusive and total invoice amounts."
+      "Free GST calculator Pakistan — add or remove 18% sales tax from any amount with this sales tax calculator. Instant tax-exclusive price, tax amount & total."
     );
     expect(layoutContent).toContain("canonical: `${siteUrl}/gst-calculator`");
     expect(layoutContent).toContain("openGraph:");
@@ -23,7 +23,7 @@ describe("Prompt 71 — GST Page SEO Audit + Content Gap", () => {
       "GST Calculator Pakistan — 18% Sales Tax | CalculationHub"
     );
     expect(calculatorPages.gst.metaDescription).toBe(
-      "Calculate 18% federal GST on goods in Pakistan with integer paisa precision. Easily add or remove GST and view clear tax-exclusive and total invoice amounts."
+      "Free GST calculator Pakistan — add or remove 18% sales tax from any amount with this sales tax calculator. Instant tax-exclusive price, tax amount & total."
     );
   });
 
