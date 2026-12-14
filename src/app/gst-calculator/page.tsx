@@ -644,14 +644,13 @@ export default function GstCalculatorPage() {
     <section
       data-statutory="true"
       className="bg-white p-4 md:p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-4"
-      aria-labelledby="gst-quick-ref-heading"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
           <span className="text-[11px] font-extrabold text-accent uppercase tracking-wider">
             Sales Tax Act 1990 • 18% Standard Goods Rate
           </span>
-          <h2 id="gst-quick-ref-heading" className="text-base md:text-lg font-extrabold text-primary tracking-tight">
+          <h2 className="text-base md:text-lg font-extrabold text-primary tracking-tight">
             Pakistan 18% GST Quick Reference &amp; Worked Invoice Examples
           </h2>
         </div>
