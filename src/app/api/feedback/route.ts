@@ -60,16 +60,25 @@ export async function POST(request: NextRequest) {
         }
       }
     } else {
-      const json = await request.json();
-      category = json.category || "feedback";
-      calculator = json.calculator || "general";
-      name = json.name?.trim() || null;
-      email = json.email?.trim() || null;
-      message = json.message?.trim() || "";
-      if (json.rating && typeof json.rating === "number" && json.rating >= 1 && json.rating <= 5) {
+      let json: Record<string, unknown>;
+      try {
+        const parsed = await request.json();
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
+        }
+        json = parsed as Record<string, unknown>;
+      } catch {
+        return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
+      }
+      category = typeof json.category === "string" && json.category ? json.category : "feedback";
+      calculator = typeof json.calculator === "string" && json.calculator ? json.calculator : "general";
+      name = typeof json.name === "string" ? json.name.trim() || null : null;
+      email = typeof json.email === "string" ? json.email.trim() || null : null;
+      message = typeof json.message === "string" ? json.message.trim() : "";
+      if (typeof json.rating === "number" && Number.isInteger(json.rating) && json.rating >= 1 && json.rating <= 5) {
         rating = json.rating;
       }
-      honeypot = json.website_url || null;
+      honeypot = typeof json.website_url === "string" && json.website_url ? json.website_url : null;
     }
 
     // 1. Spam & Rate Limiting Check

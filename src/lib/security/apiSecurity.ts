@@ -69,6 +69,8 @@ export function getClientIp(request: NextRequest): string {
   );
 }
 
+const PROJECT_VERCEL_PREVIEW_RE = /^calculationhub(?:-[a-z0-9-]+)?\.vercel\.app$/i;
+
 const ALLOWED_HOSTS = new Set([
   "calculationhubs.com",
   "www.calculationhubs.com",
@@ -113,7 +115,7 @@ export function validateOrigin(request: NextRequest): { allowed: boolean; error?
       return { allowed: true };
     }
 
-    if (ALLOWED_HOSTS.has(originHost) || originHost.endsWith(".vercel.app")) {
+    if (ALLOWED_HOSTS.has(originHost) || PROJECT_VERCEL_PREVIEW_RE.test(originHost)) {
       return { allowed: true };
     }
 

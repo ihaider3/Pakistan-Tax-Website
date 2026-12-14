@@ -23,9 +23,15 @@ export async function GET(request: NextRequest) {
   const category = searchParams.get("category") || "all";
   const calculator = searchParams.get("calculator") || "all";
   const status = searchParams.get("status") || "all";
-  const search = (searchParams.get("search") || "").slice(0, 100).trim().toLowerCase();
-  const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
-  const limit = Math.max(1, Math.min(50, parseInt(searchParams.get("limit") || "20", 10)));
+  const search = (searchParams.get("search") || "")
+    .slice(0, 100)
+    .replace(/[,()%*\\]/g, " ")
+    .trim()
+    .toLowerCase();
+  const parsedPage = parseInt(searchParams.get("page") || "1", 10);
+  const parsedLimit = parseInt(searchParams.get("limit") || "20", 10);
+  const page = Number.isFinite(parsedPage) ? Math.max(1, parsedPage) : 1;
+  const limit = Number.isFinite(parsedLimit) ? Math.max(1, Math.min(50, parsedLimit)) : 20;
   const offset = (page - 1) * limit;
 
   const supabase = getSupabaseAdmin();
