@@ -454,14 +454,13 @@ export default function SalaryTaxCalculatorPage() {
     <section
       data-statutory="true"
       className="bg-white p-4 md:p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-5"
-      aria-labelledby="fbr-slabs-heading"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
           <span className="text-[11px] font-extrabold text-accent uppercase tracking-wider">
             FBR Rate Card ({is25 ? "TY2026 • Finance Act 2025" : "TY2027 • Finance Act 2026"})
           </span>
-          <h2 id="fbr-slabs-heading" className="text-base md:text-lg font-extrabold text-primary tracking-tight">
+          <h2 className="text-base md:text-lg font-extrabold text-primary tracking-tight">
             {is25
               ? "Pakistan Salary Tax Slabs 2025-26 (Prior Year)"
               : "Pakistan Salary Tax Slabs 2026-27 & Monthly Worked Examples"}
@@ -495,12 +494,12 @@ export default function SalaryTaxCalculatorPage() {
                         : `Rs ${formatRupees(slab.min + 1, { prefix: false })} – Rs ${formatRupees(slab.max, { prefix: false })}`
                       : `Above Rs ${formatRupees(slab.min, { prefix: false })}`}
                   </td>
-                  <td className="py-2 px-3 text-right font-bold text-primary whitespace-nowrap">
+                  <td className="py-2 px-3 text-right font-bold text-primary">
                     {slab.rate === 0
                       ? "0% (Tax-Free)"
                       : slab.baseTax > 0
-                        ? `Rs ${formatRupees(slab.baseTax, { prefix: false })} + ${formatPercentage(slab.rate)}`
-                        : `${formatPercentage(slab.rate)} on excess`}
+                        ? `Rs ${formatRupees(slab.baseTax, { prefix: false })} + ${formatPercentage(slab.rate)} of amount over Rs ${formatRupees(slab.min, { prefix: false })}`
+                        : `${formatPercentage(slab.rate)} of amount over Rs ${formatRupees(slab.min, { prefix: false })}`}
                   </td>
                 </tr>
               ))}
