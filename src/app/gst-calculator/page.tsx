@@ -602,26 +602,124 @@ export default function GstCalculatorPage() {
     />
   ) : null;
 
+  const searchIntentFaqs = [
+    {
+      question: "How do I calculate sales tax in Pakistan using this GST calculator?",
+      answer:
+        lang === "roman"
+          ? "Asal qeemat par 18% federal sales tax lagane ke liye Add GST chunein (GST = asal qeemat × 0.18), kul GST-inclusive bill se tax alag karne ke liye Remove GST chunein (asal qeemat = kul raqam ÷ 1.18), ya sirf tax ki raqam se hisab lagane ke liye GST Only chunein. Agar buyer unregistered hai to 4% further tax wala box tick karein taa ke kul tax 22% (18% GST + 4% further tax) calculate ho."
+          : "Choose Add GST to add 18% federal sales tax to a pre-tax price (GST = base price × 0.18), choose Remove GST to extract tax from a GST-inclusive invoice (base price = total ÷ 1.18), or choose GST Only when you already know the tax amount. For unregistered buyers on taxable goods, tick the 4% further tax box so the total tax is 22% of pre-tax value (18% GST + 4% further tax).",
+    },
+    {
+      question: "How do I remove 18% GST from an inclusive invoice price?",
+      answer:
+        lang === "roman"
+          ? "Tax-inclusive bill se 18% GST nikalne ke liye kul invoice raqam ko 1.18 se divide karein taa ke tax se pehle ki asal qeemat nikal aaye, phir kul bill mein se asal qeemat minus karein. Maslan Rs 118,000 ke bill mein Rs 100,000 base price aur Rs 18,000 GST hota hai, aur Rs 100,000 inclusive bill mein Rs 84,745.76 base price aur Rs 15,254.24 GST banta hai."
+          : "To remove 18% GST from a tax-inclusive bill in Pakistan, divide the total invoice amount by 1.18 to find the exclusive base price, then subtract that base price from the total to get the GST component. For example, on a Rs 118,000 inclusive bill, Rs 118,000 ÷ 1.18 = Rs 100,000 base price and Rs 18,000 GST; on Rs 100,000 inclusive, base price is Rs 84,745.76 and GST is Rs 15,254.24.",
+    },
+  ];
+
   const dynamicContent = {
     ...content,
-    faqs: content.faqs.map((faq) => {
-      if (faq.question === "How is GST credit calculated in Pakistan?") {
-        return {
-          question: "How is GST credit calculated in Pakistan?",
-          answer:
-            lang === "roman"
-              ? "Pakistan mein GST-registered karobar apni khareedari par GST ada karta hai (input tax) aur apni bikri par GST wasool karta hai (output tax); ada shuda input tax ko wasool shuda output tax ke samne adjust kiya jata hai, aur baqaya raqam Sales Tax Act 1990 ke teht mahana sales tax return ke sath FBR ko jama karwai jati hai. Yeh calculator 18% goods rate (GST shamil karein / GST alag karein) par kaam karta hai."
-              : "A GST-registered business pays GST on its purchases (input tax) and charges GST on its sales (output tax); the input tax paid can be adjusted against the output tax charged, and the balance is paid to FBR with the monthly sales tax return under the Sales Tax Act 1990. This calculator itself works on the 18% goods rate (add GST / remove GST from an inclusive price).",
-        };
-      }
-      return faq;
-    }),
+    faqs: [
+      ...content.faqs.map((faq) => {
+        if (faq.question === "How is GST credit calculated in Pakistan?") {
+          return {
+            question: "How is GST credit calculated in Pakistan?",
+            answer:
+              lang === "roman"
+                ? "Pakistan mein GST-registered karobar apni khareedari par GST ada karta hai (input tax) aur apni bikri par GST wasool karta hai (output tax); ada shuda input tax ko wasool shuda output tax ke samne adjust kiya jata hai, aur baqaya raqam Sales Tax Act 1990 ke teht mahana sales tax return ke sath FBR ko jama karwai jati hai. Yeh calculator 18% goods rate (GST shamil karein / GST alag karein) par kaam karta hai."
+                : "A GST-registered business pays GST on its purchases (input tax) and charges GST on its sales (output tax); the input tax paid can be adjusted against the output tax charged, and the balance is paid to FBR with the monthly sales tax return under the Sales Tax Act 1990. This calculator itself works on the 18% goods rate (add GST / remove GST from an inclusive price).",
+          };
+        }
+        return faq;
+      }),
+      ...searchIntentFaqs,
+    ],
   };
+
+  const quickAmounts = [1000, 10000, 50000, 100000] as const;
+
+  const extraSection = (
+    <section
+      data-statutory="true"
+      className="bg-white p-4 md:p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-4"
+      aria-labelledby="gst-quick-ref-heading"
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span className="text-[11px] font-extrabold text-accent uppercase tracking-wider">
+            Sales Tax Act 1990 • 18% Standard Goods Rate
+          </span>
+          <h2 id="gst-quick-ref-heading" className="text-base md:text-lg font-extrabold text-primary tracking-tight">
+            Pakistan 18% GST Quick Reference &amp; Worked Invoice Examples
+          </h2>
+        </div>
+        <Link
+          href="/methodology"
+          prefetch={false}
+          className="text-xs font-bold text-accent hover:underline shrink-0"
+        >
+          GST formula &amp; statutory proof →
+        </Link>
+      </div>
+
+      <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+        <table className="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr className="bg-surface text-primary border-b border-slate-200">
+              <th className="py-2.5 px-3 font-bold">Amount (PKR)</th>
+              <th className="py-2.5 px-3 font-bold text-right">Add 18% GST → Total</th>
+              <th className="py-2.5 px-3 font-bold text-right">Remove 18% GST (Base + Tax)</th>
+              <th className="py-2.5 px-3 font-bold text-right">Unregistered 22% Total</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {quickAmounts.map((amt) => {
+              const added = calculateGst(amt, "add", 18, false);
+              const removed = calculateGst(amt, "remove", 18, false);
+              const unreg = calculateGst(amt, "add", 18, true);
+              return (
+                <tr key={amt} className="hover:bg-slate-50/70">
+                  <td className="py-2 px-3 font-semibold text-primary whitespace-nowrap">
+                    {formatRupees(amt)}
+                  </td>
+                  <td className="py-2 px-3 text-right font-bold text-accent whitespace-nowrap">
+                    {formatRupees(added.totalAmount)} ({formatRupees(added.gstAmount)} GST)
+                  </td>
+                  <td className="py-2 px-3 text-right font-medium text-slate-700 whitespace-nowrap">
+                    {formatRupees(removed.baseAmount, { showPaisaIfDecimal: true })} +{" "}
+                    {formatRupees(removed.gstAmount, { showPaisaIfDecimal: true })}
+                  </td>
+                  <td className="py-2 px-3 text-right font-semibold text-slate-800 whitespace-nowrap">
+                    {formatRupees(unreg.totalAmount)}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <p className="text-xs text-appText-muted leading-relaxed">
+        Need income tax or real estate withholding calculations? Open our{" "}
+        <Link href="/salary-tax-calculator" prefetch={false} className="text-accent font-semibold underline hover:text-teal-800">
+          Salary Tax Calculator Pakistan 2026-27
+        </Link>{" "}
+        or{" "}
+        <Link href="/property-tax-calculator" prefetch={false} className="text-accent font-semibold underline hover:text-teal-800">
+          Property Tax (236C &amp; 236K) Calculator
+        </Link>
+        .
+      </p>
+    </section>
+  );
 
   return (
     <CalculatorShell
       content={dynamicContent}
       calculatorInputs={calculatorInputs}
+      extraSection={extraSection}
       resultPanel={resultPanel}
       calculatorHistory={
         <CalculatorHistory<GstInputs>
