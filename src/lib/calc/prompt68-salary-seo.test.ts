@@ -13,13 +13,13 @@ describe("Prompt 68 — Salary Tax Page SEO with Trending Keywords", () => {
   it("Tests 1 & 2: Keeps exact title unchanged and updates Salary meta description", () => {
     expect(layoutContent).toContain('title: "Salary Tax Calculator Pakistan 2026-27 | CalculationHub"');
     expect(layoutContent).toContain(
-      "Calculate Pakistan salary tax 2026-27 with official FBR slabs — monthly tax deduction, annual tax & take-home pay, with full slab breakdown."
+      "Free salary tax calculator Pakistan 2026-27 — calculate income tax on salary with official FBR slabs, monthly deduction, annual tax & take-home pay."
     );
     expect(calculatorPages.salary.title).toBe(
       "Salary Tax Calculator Pakistan 2026-27 | CalculationHub"
     );
     expect(calculatorPages.salary.metaDescription).toBe(
-      "Calculate Pakistan salary tax 2026-27 with official FBR slabs — monthly tax deduction, annual tax & take-home pay, with full slab breakdown."
+      "Free salary tax calculator Pakistan 2026-27 — calculate income tax on salary with official FBR slabs, monthly deduction, annual tax & take-home pay."
     );
   });
 

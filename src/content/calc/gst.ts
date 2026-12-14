@@ -4,7 +4,7 @@ export const gstPageContent: CalculatorPageContent = {
   slug: "gst-calculator",
   title: "GST Calculator Pakistan — 18% Sales Tax | CalculationHub",
   metaDescription:
-    "Calculate 18% federal GST on goods in Pakistan with integer paisa precision. Easily add or remove GST and view clear tax-exclusive and total invoice amounts.",
+    "Free GST calculator Pakistan — add or remove 18% sales tax from any amount with this sales tax calculator. Instant tax-exclusive price, tax amount & total.",
   h1: "GST Calculator Pakistan (18%)",
   keywords: [
     "gst calculator pakistan",

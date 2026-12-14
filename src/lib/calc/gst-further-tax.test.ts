@@ -108,7 +108,7 @@ describe("GST Page — 4% Further Tax for Unregistered Buyers (Sales Tax Act 199
     );
     expect(layoutSrc).toContain('title: "GST Calculator Pakistan — 18% Sales Tax | CalculationHub"');
     expect(layoutSrc).toContain(
-      "Calculate 18% federal GST on goods in Pakistan with integer paisa precision."
+      "Free GST calculator Pakistan — add or remove 18% sales tax from any amount with this sales tax calculator."
     );
     expect(gstPageContent.h1).toBe("GST Calculator Pakistan (18%)");
 

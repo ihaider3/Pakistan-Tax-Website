@@ -118,7 +118,7 @@ export default async function RootLayout({
   const initialContent = await getSiteContentOverrides();
 
   return (
-    <html lang="en" suppressHydrationWarning className={`overflow-x-clip ${inter.variable}`}>
+    <html lang="en-PK" suppressHydrationWarning className={`overflow-x-clip ${inter.variable}`}>
       <body suppressHydrationWarning className="min-h-screen flex flex-col bg-white text-appText font-sans selection:bg-accent-soft selection:text-accent overflow-x-clip w-full">
         <Script
           id="meta-pixel-and-ads"

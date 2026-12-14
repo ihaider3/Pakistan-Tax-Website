@@ -18,7 +18,7 @@ describe("Prompt 93 — Salary FAQ: 'income tax calculator 2025-26 Pakistan'", (
     );
     expect(layoutSrc).toContain('title: "Salary Tax Calculator Pakistan 2026-27 | CalculationHub"');
     expect(layoutSrc).toContain(
-      '"Calculate Pakistan salary tax 2026-27 with official FBR slabs — monthly tax deduction, annual tax & take-home pay, with full slab breakdown."'
+      '"Free salary tax calculator Pakistan 2026-27 — calculate income tax on salary with official FBR slabs, monthly deduction, annual tax & take-home pay."'
     );
     expect(layoutSrc).toContain("canonical: `${siteUrl}/salary-tax-calculator`");
     expect(salaryPageContent.title).toBe("Salary Tax Calculator Pakistan 2026-27 | CalculationHub");
