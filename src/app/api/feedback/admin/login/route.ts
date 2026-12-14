@@ -31,8 +31,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const body = await request.json();
-    const password = body?.password;
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid request payload" }, { status: 400 });
+    }
+    const password =
+      body && typeof body === "object" && !Array.isArray(body)
+        ? (body as { password?: unknown }).password
+        : undefined;
 
     if (!password || typeof password !== "string") {
       recordFailedLogin(ip);

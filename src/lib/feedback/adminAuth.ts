@@ -117,8 +117,27 @@ export function verifyAdminPassword(inputPassword: string): boolean {
   return crypto.timingSafeEqual(inputBuffer, targetBuffer);
 }
 
+// Ephemeral process secret used ONLY in local dev/tests when ADMIN_PASSWORD is unset.
+let ephemeralDevSecret: string | null = null;
+
+function getSessionSecret(): string | null {
+  if (process.env.ADMIN_PASSWORD) {
+    return process.env.ADMIN_PASSWORD;
+  }
+  if (process.env.NODE_ENV === "production") {
+    return null;
+  }
+  if (!ephemeralDevSecret) {
+    ephemeralDevSecret = crypto.randomBytes(32).toString("hex");
+  }
+  return ephemeralDevSecret;
+}
+
 export function generateSessionToken(): string {
-  const secret = process.env.ADMIN_PASSWORD || "pfc_session_secret_fallback_key";
+  const secret = getSessionSecret();
+  if (!secret) {
+    throw new Error("ADMIN_PASSWORD must be configured to issue admin sessions.");
+  }
   const timestamp = Date.now().toString();
   const signature = crypto
     .createHmac("sha256", secret)
@@ -153,7 +172,10 @@ export function verifySessionToken(token: string | null | undefined): boolean {
     return false;
   }
 
-  const secret = process.env.ADMIN_PASSWORD || "pfc_session_secret_fallback_key";
+  const secret = getSessionSecret();
+  if (!secret) {
+    return false;
+  }
   const expectedSignature = crypto
     .createHmac("sha256", secret)
     .update(`admin-session:${timestampStr}`)
