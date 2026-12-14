@@ -15,11 +15,11 @@ export const gstPageContent: CalculatorPageContent = {
     "18% gst kaise nikalein",
   ],
   intro:
-    "Use our GST calculator Pakistan to quickly compute 18% federal sales tax on goods. Add or remove sales tax with our sales tax calculator Pakistan 18% tool with integer paisa precision.",
+    "Use our GST calculator Pakistan to calculate 18% federal sales tax on goods under the Sales Tax Act 1990. Add GST to a net price, remove GST from a tax-inclusive bill, or include the 4% further tax for unregistered buyers with integer paisa precision.",
   romanUrduIntro:
     "Is tool se aap kisi bhi raqam par 18% General Sales Tax (GST) shamil ya nikaal sakte hain. Agar aapko invoice ki kul raqam maloom hai, to 'Remove GST' select kar ke asal qeemat aur tax alag alag dekh sakte hain.",
   englishIntro:
-    "With this tool you can add or remove 18% General Sales Tax (GST) from any amount. If you know the total invoice amount, choose 'Remove GST' to see the base price and the tax separately.",
+    "With this Pakistan sales tax calculator you can add 18% GST to a base amount, extract embedded GST from an inclusive invoice, apply custom tax rates, or toggle the 4% further tax under Section 3(1A) for unregistered buyers.",
   howToUseSteps: [
     "Enter the amount in Pakistani Rupees.",
     "Select your calculation mode: Add GST (from base price), Remove GST (from total gross invoice), or GST Amount Only.",

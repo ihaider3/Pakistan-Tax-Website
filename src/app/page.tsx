@@ -85,6 +85,16 @@ const additionalHomepageFaqs = [
     href: "/salary-tax-calculator",
     cta: "Explore 2026-27 Calculators",
   },
+  {
+    badge: "Sales Tax • 18% GST",
+    badgeClass: "text-amber-950 bg-amber-50 border-amber-200",
+    topBarClass: "from-amber-500 to-orange-600",
+    question: "How is 18% GST and 4% further tax calculated in Pakistan?",
+    answer:
+      "Under the Sales Tax Act 1990, the standard GST rate on taxable goods in Pakistan is 18% of the pre-tax price (or divide a tax-inclusive bill by 1.18 to extract the base amount). When supplying to an unregistered buyer, Section 3(1A) adds 4% further tax on the pre-tax value (22% total). Use our GST Calculator Pakistan to compute both modes with integer paisa precision.",
+    href: "/gst-calculator",
+    cta: "Open GST Calculator Pakistan (18%)",
+  },
 ];
 
 const structuredData = {

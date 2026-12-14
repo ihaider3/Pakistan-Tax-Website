@@ -12,6 +12,7 @@ const allTools = [
     name: "Salary Tax Calculator",
     badge: "TY 2026–27",
     description: "Calculate monthly income tax & take-home pay under FBR Section 149 slabs.",
+    ctaLabel: "Open Salary Tax Calculator",
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -23,6 +24,7 @@ const allTools = [
     name: "Complete Zakat Calculator",
     badge: "2.5% Rate",
     description: "2.5% Zakat on cash, gold, silver & trade inventory with Hanafi Nisab.",
+    ctaLabel: "Calculate 2.5% Zakat",
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -34,6 +36,7 @@ const allTools = [
     name: "Property Transfer Tax",
     badge: "236C & 236K",
     description: "Calculate advance tax on buying (236K) or selling (236C) real estate.",
+    ctaLabel: "Compare 236C & 236K Tax",
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -45,6 +48,7 @@ const allTools = [
     name: "GST Calculator (18%)",
     badge: "Sales Tax",
     description: "Add or remove 18% sales tax or custom rates from any invoice.",
+    ctaLabel: "Calculate 18% GST",
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l4-2 4 2 4-2 4 2z" />
@@ -56,6 +60,7 @@ const allTools = [
     name: "Fitrana Calculator 2026",
     badge: "Ramadan 2026",
     description: "Household Sadqa-e-Fitr based on Mufti Muneeb and CII 2026 rates.",
+    ctaLabel: "Calculate Household Fitrana",
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -67,6 +72,7 @@ const allTools = [
     name: "Ushr Calculator (Crops)",
     badge: "10% & 5%",
     description: "Zakat on agricultural produce (10% rain-fed, 5% tube-well, 7.5% mixed).",
+    ctaLabel: "Calculate Crop Ushr",
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -113,7 +119,7 @@ export default function RelatedTools({ currentSlug, className = "" }: RelatedToo
               </p>
             </div>
             <span className="text-xs font-bold text-accent mt-2.5 md:mt-4 min-h-[44px] md:min-h-0 inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-              <span>Calculate now</span>
+              <span>{tool.ctaLabel}</span>
               <span>→</span>
             </span>
           </Link>
