@@ -18,7 +18,7 @@ import { useLiveRates } from "@/lib/rates/useLiveRates";
 import LazyPrintReport from "@/components/LazyPrintReport";
 import { buildZakatSummaryData } from "@/lib/summary/builders";
 import { buildWhatsAppText } from "@/lib/summary";
-import CalculatorHistory from "@/components/CalculatorHistory";
+import CalculatorHistory from "@/components/LazyCalculatorHistory";
 import { useCalculatorHistory } from "@/lib/history/useCalculatorHistory";
 
 type MetalUnit = "tola" | "grams";

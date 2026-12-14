@@ -262,7 +262,8 @@ export function AdsterraNativeBanner({ className = "" }: AdsterraNativeBannerPro
 
       const script = document.createElement("script");
       script.async = true;
-      script.setAttribute("fetchpriority", "high");
+      // Ads must never compete with LCP/hero resources for bandwidth.
+      script.setAttribute("fetchpriority", "low");
       script.setAttribute("data-cfasync", "false");
       script.src = ADSTERRA_NATIVE_SPEC.src;
       wrapper.appendChild(script);

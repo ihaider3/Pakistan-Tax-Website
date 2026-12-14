@@ -5,9 +5,20 @@ import SearchBox from "@/components/SearchBox";
 import { getSiteContent } from "@/lib/content/contentServer";
 import { HeroInstallButton } from "@/components/HeroInstallButton";
 import { siteUrl } from "@/config/site";
-import HomeHowItWorks from "@/components/HomeHowItWorks";
-import HomeFaqAccordion, { HomeFaqCardItem } from "@/components/HomeFaqAccordion";
-import { AdsterraBanner, AdsterraNativeBanner } from "@/components/AdsterraSlot";
+import dynamic from "next/dynamic";
+import type { HomeFaqCardItem } from "@/components/HomeFaqAccordion";
+
+// Below-the-fold interactive widgets: server-rendered HTML is unchanged
+// (SEO-safe), but their JS ships in separate chunks instead of the
+// homepage First Load bundle.
+const HomeHowItWorks = dynamic(() => import("@/components/HomeHowItWorks"));
+const HomeFaqAccordion = dynamic(() => import("@/components/HomeFaqAccordion"));
+const AdsterraBanner = dynamic(() =>
+  import("@/components/AdsterraSlot").then((m) => m.AdsterraBanner)
+);
+const AdsterraNativeBanner = dynamic(() =>
+  import("@/components/AdsterraSlot").then((m) => m.AdsterraNativeBanner)
+);
 
 const homepageTitle =
   "CalculationHub | Pakistan Tax Calculator 2026-27 — Salary Tax, Zakat, Property & GST";

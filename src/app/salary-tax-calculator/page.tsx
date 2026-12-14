@@ -15,7 +15,7 @@ import { formatRupees, formatPercentage } from "@/lib/calc/money";
 import { useExplanationLang } from "@/components/LanguageContext";
 import { buildSalarySummaryData } from "@/lib/summary/builders";
 import { buildWhatsAppText } from "@/lib/summary";
-import CalculatorHistory from "@/components/CalculatorHistory";
+import CalculatorHistory from "@/components/LazyCalculatorHistory";
 import { useCalculatorHistory } from "@/lib/history/useCalculatorHistory";
 
 type SalaryFrequency = "monthly" | "annual";

@@ -4,7 +4,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FloatingFeedbackButton from "@/components/FloatingFeedbackButton";
+import DeferredFeedbackButton from "@/components/DeferredFeedbackButton";
+import DeferredVercelAnalytics from "@/components/DeferredVercelAnalytics";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { LanguageProvider } from "@/components/LanguageContext";
 import { SiteContentProvider } from "@/components/SiteContentContext";
@@ -140,8 +141,9 @@ export default async function RootLayout({
               <Header />
               <main className="flex-1">{children}</main>
               <Footer initialContent={initialContent} />
-              <FloatingFeedbackButton />
+              <DeferredFeedbackButton />
               <DeferredSpeedInsights />
+              <DeferredVercelAnalytics />
             </PwaProvider>
           </LanguageProvider>
         </SiteContentProvider>

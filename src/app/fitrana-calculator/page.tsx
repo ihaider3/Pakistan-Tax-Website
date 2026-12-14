@@ -15,7 +15,7 @@ import { fitranaPageContent } from "@/content/calc/fitrana";
 import { calculateFitrana, FitranaCalculationResult } from "@/lib/calc/fitrana";
 import { formatRupees } from "@/lib/calc/money";
 import { fitranaRates2026, StapleType, FitranaSourceKey } from "@/lib/rates/fitrana-2026";
-import CalculatorHistory from "@/components/CalculatorHistory";
+import CalculatorHistory from "@/components/LazyCalculatorHistory";
 import { useCalculatorHistory } from "@/lib/history/useCalculatorHistory";
 
 interface FitranaInputs {
