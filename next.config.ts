@@ -82,6 +82,11 @@ const nextConfig: NextConfig = {
       permanent: true,
     },
     {
+      source: "/terms",
+      destination: "/disclaimer",
+      permanent: true,
+    },
+    {
       source: "/zakat",
       destination: "/zakat-calculator",
       permanent: true,
