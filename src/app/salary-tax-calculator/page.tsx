@@ -11,6 +11,8 @@ import BreakdownTable, { BreakdownColumn, BreakdownRow } from "@/components/Brea
 import LazyPrintReport from "@/components/LazyPrintReport";
 import { salaryPageContent } from "@/content/calc/salary";
 import { calculateSalaryTax, SalaryTaxResult } from "@/lib/calc/salary";
+import { salaryRates2026_27 } from "@/lib/rates/salary-2026-27";
+import { salaryRates2025_26 } from "@/lib/rates/salary-2025-26";
 import { formatRupees, formatPercentage } from "@/lib/calc/money";
 import { useExplanationLang } from "@/components/LanguageContext";
 import { buildSalarySummaryData } from "@/lib/summary/builders";
@@ -445,11 +447,118 @@ export default function SalaryTaxCalculatorPage() {
     }),
   };
 
+  const activeSlabs = is25 ? salaryRates2025_26.slabs : salaryRates2026_27.slabs;
+  const workedExampleSalaries = [50000, 100000, 150000, 200000, 300000] as const;
+
+  const extraSection = (
+    <section
+      data-statutory="true"
+      className="bg-white p-4 md:p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-5"
+      aria-labelledby="fbr-slabs-heading"
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span className="text-[11px] font-extrabold text-accent uppercase tracking-wider">
+            FBR Rate Card ({is25 ? "TY2026 • Finance Act 2025" : "TY2027 • Finance Act 2026"})
+          </span>
+          <h2 id="fbr-slabs-heading" className="text-base md:text-lg font-extrabold text-primary tracking-tight">
+            {is25
+              ? "Pakistan Salary Tax Slabs 2025-26 (Prior Year)"
+              : "Pakistan Salary Tax Slabs 2026-27 & Monthly Worked Examples"}
+          </h2>
+        </div>
+        <Link
+          href="/methodology"
+          prefetch={false}
+          className="text-xs font-bold text-accent hover:underline shrink-0"
+        >
+          View statutory citations &amp; formulas →
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+          <table className="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr className="bg-surface text-primary border-b border-slate-200">
+                <th className="py-2.5 px-3 font-bold">Annual Taxable Salary</th>
+                <th className="py-2.5 px-3 font-bold text-right">Tax Rate</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {activeSlabs.map((slab, idx) => (
+                <tr key={idx} className="hover:bg-slate-50/70">
+                  <td className="py-2 px-3 text-slate-700 font-medium">
+                    {slab.max !== null
+                      ? slab.min === 0
+                        ? `Up to Rs ${formatRupees(slab.max, { prefix: false })}`
+                        : `Rs ${formatRupees(slab.min + 1, { prefix: false })} – Rs ${formatRupees(slab.max, { prefix: false })}`
+                      : `Above Rs ${formatRupees(slab.min, { prefix: false })}`}
+                  </td>
+                  <td className="py-2 px-3 text-right font-bold text-primary whitespace-nowrap">
+                    {slab.rate === 0
+                      ? "0% (Tax-Free)"
+                      : slab.baseTax > 0
+                        ? `Rs ${formatRupees(slab.baseTax, { prefix: false })} + ${formatPercentage(slab.rate)}`
+                        : `${formatPercentage(slab.rate)} on excess`}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+          <table className="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr className="bg-surface text-primary border-b border-slate-200">
+                <th className="py-2.5 px-3 font-bold">Monthly Salary</th>
+                <th className="py-2.5 px-3 font-bold text-right">Monthly Tax</th>
+                <th className="py-2.5 px-3 font-bold text-right">Take-Home</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {workedExampleSalaries.map((amt) => {
+                const sample = calculateSalaryTax(amt, "monthly", taxYear);
+                return (
+                  <tr key={amt} className="hover:bg-slate-50/70">
+                    <td className="py-2 px-3 font-semibold text-primary">
+                      Rs {formatRupees(amt, { prefix: false })}
+                    </td>
+                    <td className="py-2 px-3 text-right font-bold text-accent">
+                      {formatRupees(sample.monthlyTax)}
+                    </td>
+                    <td className="py-2 px-3 text-right font-semibold text-slate-700">
+                      {formatRupees(sample.monthlyTakeHome)}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p className="text-xs text-appText-muted leading-relaxed">
+        Comparing other FBR taxes? Calculate sales tax on goods with our{" "}
+        <Link href="/gst-calculator" prefetch={false} className="text-accent font-semibold underline hover:text-teal-800">
+          18% GST Calculator Pakistan
+        </Link>{" "}
+        or check withholding rates using our{" "}
+        <Link href="/property-tax-calculator" prefetch={false} className="text-accent font-semibold underline hover:text-teal-800">
+          Property Advance Tax (236C &amp; 236K) Calculator
+        </Link>
+        .
+      </p>
+    </section>
+  );
+
   return (
     <CalculatorShell
       content={dynamicContent}
       calculatorInputs={calculatorInputs}
       customTopSection={<div className="md:hidden">{scopeBanner}</div>}
+      extraSection={extraSection}
       resultPanel={resultPanel}
       calculatorHistory={
         <CalculatorHistory<SalaryInputs>
