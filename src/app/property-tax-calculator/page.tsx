@@ -381,8 +381,13 @@ export default function PropertyTaxCalculatorPage() {
     />
   ) : null;
 
+  const exampleValues = [5000000, 10000000, 25000000, 50000000, 75000000] as const;
+
   const filerSubsection = (
-    <section className="bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_-5px_rgba(11,42,74,0.05)] p-5 sm:p-7 space-y-3.5 print:hidden">
+    <section
+      data-statutory="true"
+      className="bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_-5px_rgba(11,42,74,0.05)] p-5 sm:p-7 space-y-4 print:hidden"
+    >
       <div>
         <span className="text-xs font-bold text-accent uppercase tracking-wider block">Filer Advantage</span>
         <h2 className="text-xl sm:text-2xl font-extrabold text-primary tracking-tight mt-0.5">
@@ -392,16 +397,95 @@ export default function PropertyTaxCalculatorPage() {
       <p className="text-slate-700 leading-relaxed text-xs sm:text-sm font-medium">
         A property tax filer pays much less advance tax than a non-filer on the same deal — the calculator below shows both side by side. Active taxpayers on the FBR Active Taxpayer List (ATL) qualify for substantial advance withholding tax savings on both purchase and sale transactions under the Income Tax Ordinance 2001 (Finance Act 2026).
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs sm:text-sm">
-        <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
-          <span className="font-semibold text-primary">Buyer Advance Tax (Section 236K):</span>
-          <span className="text-emerald-700 font-extrabold">1.25% flat</span>
+      <p className="text-slate-700 leading-relaxed text-xs sm:text-sm font-medium">
+        Roman Urdu mein: jab aap property khareedte hain to Section 236K ke teht advance tax lagta hai, aur jab bechte hain to Section 236C lagta hai. Filer kharidar sirf 1.25% deta hai jabke non-filer kharidar ko property ki qeemat ke hisab se 10.5% se 18.5% tak dena parta hai. Isi tarah filer farokht kaninda 2.75% aur non-filer 11.5% deta hai. Ye tax FBR ki tay shuda valuation ya asal sale price, jo zyada ho, us par lagta hai, aur filer isay apne annual income tax return mein adjust kar sakta hai.
+      </p>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+          <table className="w-full text-left border-collapse text-xs">
+            <caption className="text-left font-bold text-primary py-2.5 px-3 bg-surface border-b border-slate-200">
+              Section 236C &amp; 236K Rates 2026-27 (Finance Act 2026)
+            </caption>
+            <thead>
+              <tr className="bg-surface text-primary border-b border-slate-200">
+                <th className="py-2.5 px-3 font-bold">Transaction</th>
+                <th className="py-2.5 px-3 font-bold text-right">Filer (ATL)</th>
+                <th className="py-2.5 px-3 font-bold text-right">Non-Filer</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              <tr className="hover:bg-slate-50/70">
+                <td className="py-2 px-3 text-slate-700 font-medium">Buyer — Section 236K (up to Rs 50,000,000)</td>
+                <td className="py-2 px-3 text-right font-bold text-emerald-700">1.25%</td>
+                <td className="py-2 px-3 text-right font-bold text-amber-800">10.5%</td>
+              </tr>
+              <tr className="hover:bg-slate-50/70">
+                <td className="py-2 px-3 text-slate-700 font-medium">Buyer — Section 236K (Rs 50M to Rs 100M)</td>
+                <td className="py-2 px-3 text-right font-bold text-emerald-700">1.25%</td>
+                <td className="py-2 px-3 text-right font-bold text-amber-800">14.5%</td>
+              </tr>
+              <tr className="hover:bg-slate-50/70">
+                <td className="py-2 px-3 text-slate-700 font-medium">Buyer — Section 236K (above Rs 100,000,000)</td>
+                <td className="py-2 px-3 text-right font-bold text-emerald-700">1.25%</td>
+                <td className="py-2 px-3 text-right font-bold text-amber-800">18.5%</td>
+              </tr>
+              <tr className="hover:bg-slate-50/70">
+                <td className="py-2 px-3 text-slate-700 font-medium">Seller — Section 236C (all values)</td>
+                <td className="py-2 px-3 text-right font-bold text-emerald-700">2.75%</td>
+                <td className="py-2 px-3 text-right font-bold text-amber-800">11.5%</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
-          <span className="font-semibold text-primary">Seller Advance Tax (Section 236C):</span>
-          <span className="text-emerald-700 font-extrabold">2.75% flat</span>
+        <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+          <table className="w-full text-left border-collapse text-xs">
+            <caption className="text-left font-bold text-primary py-2.5 px-3 bg-surface border-b border-slate-200">
+              Worked Examples: Advance Tax by Property Value
+            </caption>
+            <thead>
+              <tr className="bg-surface text-primary border-b border-slate-200">
+                <th className="py-2.5 px-3 font-bold">Property Value</th>
+                <th className="py-2.5 px-3 font-bold text-right">Filer Buyer (236K)</th>
+                <th className="py-2.5 px-3 font-bold text-right">Filer Seller (236C)</th>
+                <th className="py-2.5 px-3 font-bold text-right">Non-Filer Buyer</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {exampleValues.map((value) => (
+                <tr key={value} className="hover:bg-slate-50/70">
+                  <td className="py-2 px-3 text-slate-700 font-medium">
+                    Rs {formatRupees(value, { prefix: false })}
+                  </td>
+                  <td className="py-2 px-3 text-right font-bold text-primary">
+                    Rs {formatRupees(calculatePropertyTax(value, "buy", "filer").taxAmount, { prefix: false })}
+                  </td>
+                  <td className="py-2 px-3 text-right font-bold text-primary">
+                    Rs {formatRupees(calculatePropertyTax(value, "sell", "filer").taxAmount, { prefix: false })}
+                  </td>
+                  <td className="py-2 px-3 text-right font-bold text-amber-800">
+                    Rs {formatRupees(calculatePropertyTax(value, "buy", "non-filer").taxAmount, { prefix: false })}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
+      <p className="text-slate-700 leading-relaxed text-xs sm:text-sm font-medium">
+        For example, on a property valued at Rs 10,000,000 (1 crore), a filer buyer pays Rs 125,000 under Section 236K while a non-filer buyer pays Rs 1,050,000 — a saving of Rs 925,000. A filer seller pays Rs 275,000 under Section 236C against Rs 1,150,000 for a non-filer seller. Provincial stamp duty, registration fee and Capital Value Tax (CVT) are separate and are not included above. To check your salary withholding, use our{" "}
+        <Link href="/salary-tax-calculator" className="text-blue-700 font-semibold underline hover:text-blue-900">
+          salary tax calculator Pakistan
+        </Link>
+        , or calculate Zakat on your assets with the{" "}
+        <Link href="/zakat-calculator" className="text-blue-700 font-semibold underline hover:text-blue-900">
+          Zakat calculator
+        </Link>
+        . Full statutory detail is on our{" "}
+        <Link href="/methodology" className="text-blue-700 font-semibold underline hover:text-blue-900">
+          methodology page
+        </Link>
+        .
+      </p>
     </section>
   );
 
