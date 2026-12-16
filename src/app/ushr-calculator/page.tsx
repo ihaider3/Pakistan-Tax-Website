@@ -671,6 +671,111 @@ export default function UshrCalculatorPage() {
     />
   ) : null;
 
+
+  const exampleMaunds = [25, 50, 100, 200] as const;
+  const examplePricePerMaund = 5200; // Illustrative only: Rs 130/kg x 40 kg, matching the worked example above.
+
+  const ushrGuideSection = (
+    <section
+      data-statutory="true"
+      className="bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_-5px_rgba(11,42,74,0.05)] p-5 sm:p-7 space-y-4 print:hidden"
+    >
+      <div>
+        <span className="text-xs font-bold text-accent uppercase tracking-wider block">Ushr Rates Guide</span>
+        <h2 className="text-xl sm:text-2xl font-extrabold text-primary tracking-tight mt-0.5">
+          Ushr on Wheat and Crops in Pakistan: Rates by Irrigation
+        </h2>
+      </div>
+      <p className="text-slate-700 leading-relaxed text-xs sm:text-sm font-medium">
+        Ushr is Zakat on agricultural produce, due on the day of harvest (Quran 6:141) — there is no one-year hawl as with wealth Zakat, and seed, fertiliser or harvesting costs are not deducted. The rate depends only on how the crop was watered (Sahih al-Bukhari 1483): rain, river or spring water carries the full tenth, while water lifted at cost by tube-well or well carries half of that.
+      </p>
+      <p className="text-slate-700 leading-relaxed text-xs sm:text-sm font-medium">
+        Roman Urdu mein: Ushr fasal katne ke din hi wajib ho jata hai, is par saal guzarne (hawl) ki shart nahi aur beej, khaad ya katai ka kharcha minha nahi hota. Barish ya nehri pani wali fasal par 10% (daswan hissa) aur tube-well ke pani wali fasal par 5% (beeswan hissa) Ushr hai. Agar dono tareeqon se barabar pani diya gaya ho to darmiyani rate 7.5% lagta hai, aur agar ek tareeqa ghalib raha ho to usi ghalib tareeqe ka rate lagu hoga. Hanafi fiqh ke mutabiq har miqdaar ki paidawar par Ushr hai, jabke jumhoor fuqaha ke nazdeek nisab 5 wasq (taqreeban 653 kg ya 16.3 maund) hai.
+      </p>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+          <table className="w-full text-left border-collapse text-xs">
+            <caption className="text-left font-bold text-primary py-2.5 px-3 bg-surface border-b border-slate-200">
+              Ushr Rates by Irrigation Method
+            </caption>
+            <thead>
+              <tr className="bg-surface text-primary border-b border-slate-200">
+                <th className="py-2.5 px-3 font-bold">Irrigation</th>
+                <th className="py-2.5 px-3 font-bold text-right">Ushr Rate</th>
+                <th className="py-2.5 px-3 font-bold text-right">Share</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              <tr className="hover:bg-slate-50/70">
+                <td className="py-2 px-3 text-slate-700 font-medium">Rain / river / spring (barish, nehri pani)</td>
+                <td className="py-2 px-3 text-right font-bold text-emerald-700">10%</td>
+                <td className="py-2 px-3 text-right font-bold text-primary">1/10th</td>
+              </tr>
+              <tr className="hover:bg-slate-50/70">
+                <td className="py-2 px-3 text-slate-700 font-medium">Tube-well / well / lifted water</td>
+                <td className="py-2 px-3 text-right font-bold text-emerald-700">5%</td>
+                <td className="py-2 px-3 text-right font-bold text-primary">1/20th</td>
+              </tr>
+              <tr className="hover:bg-slate-50/70">
+                <td className="py-2 px-3 text-slate-700 font-medium">Mixed — both methods about equally</td>
+                <td className="py-2 px-3 text-right font-bold text-emerald-700">7.5%</td>
+                <td className="py-2 px-3 text-right font-bold text-primary">3/40th</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+          <table className="w-full text-left border-collapse text-xs">
+            <caption className="text-left font-bold text-primary py-2.5 px-3 bg-surface border-b border-slate-200">
+              Worked Examples: Ushr on Wheat by Harvest Size
+            </caption>
+            <thead>
+              <tr className="bg-surface text-primary border-b border-slate-200">
+                <th className="py-2.5 px-3 font-bold">Wheat Harvest</th>
+                <th className="py-2.5 px-3 font-bold text-right">Rain-Fed (10%)</th>
+                <th className="py-2.5 px-3 font-bold text-right">Tube-Well (5%)</th>
+                <th className="py-2.5 px-3 font-bold text-right">Mixed (7.5%)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {exampleMaunds.map((maund) => (
+                <tr key={maund} className="hover:bg-slate-50/70">
+                  <td className="py-2 px-3 text-slate-700 font-medium">
+                    {maund} maund ({formatRupees(maund * 40, { prefix: false })} kg)
+                  </td>
+                  <td className="py-2 px-3 text-right font-bold text-primary">
+                    {calculateUshr({ crop: "wheat", quantity: maund, unit: "maund", pricePerUnit: examplePricePerMaund, irrigation: "rain" }).ushrKind} maund
+                  </td>
+                  <td className="py-2 px-3 text-right font-bold text-primary">
+                    {calculateUshr({ crop: "wheat", quantity: maund, unit: "maund", pricePerUnit: examplePricePerMaund, irrigation: "tubewell" }).ushrKind} maund
+                  </td>
+                  <td className="py-2 px-3 text-right font-bold text-primary">
+                    {calculateUshr({ crop: "wheat", quantity: maund, unit: "maund", pricePerUnit: examplePricePerMaund, irrigation: "mixed" }).ushrKind} maund
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p className="text-slate-700 leading-relaxed text-xs sm:text-sm font-medium">
+        For example, 100 maund (4,000 kg) of rain-fed wheat owes 10 maund (400 kg) in Ushr; the same harvest from a tube-well owes 5 maund (200 kg), and mixed irrigation owes 7.5 maund (300 kg). At an illustrative mandi price of Rs 5,200 per maund, that is Rs 52,000, Rs 26,000 or Rs 39,000 in cash — use your local mandi rate in the calculator above for your exact figure. Ushr is separate from the 2.5% Zakat on cash, gold and savings, which you can work out with our{" "}
+        <Link href="/zakat-calculator" className="text-blue-700 font-semibold underline hover:text-blue-900">
+          Zakat calculator Pakistan
+        </Link>
+        , and from Fitrana before Eid, covered by the{" "}
+        <Link href="/fitrana-calculator" className="text-blue-700 font-semibold underline hover:text-blue-900">
+          Fitrana calculator 2026
+        </Link>
+        . Full references are on our{" "}
+        <Link href="/methodology" className="text-blue-700 font-semibold underline hover:text-blue-900">
+          methodology page
+        </Link>
+        .
+      </p>
+    </section>
+  );
+
   return (
     <CalculatorShell
       content={content}
@@ -685,6 +790,7 @@ export default function UshrCalculatorPage() {
         />
       }
       explanationBox={explanationBox}
+      extraSection={ushrGuideSection}
       printReport={<LazyPrintReport data={summaryData} language={lang} />}
     />
   );
