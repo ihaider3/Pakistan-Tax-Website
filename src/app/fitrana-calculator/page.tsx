@@ -467,6 +467,105 @@ export default function FitranaCalculatorPage() {
     </div>
   );
 
+  const exampleFamilySizes = [1, 2, 4, 5, 6, 10] as const;
+  const stapleRows: StapleType[] = ["wheat", "barley", "dates", "raisins"];
+
+  const fitranaGuideSection = (
+    <section
+      data-statutory="true"
+      className="bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_-5px_rgba(11,42,74,0.05)] p-5 sm:p-7 space-y-4 print:hidden"
+    >
+      <div>
+        <span className="text-xs font-bold text-accent uppercase tracking-wider block">Fitrana Rates Guide</span>
+        <h2 className="text-xl sm:text-2xl font-extrabold text-primary tracking-tight mt-0.5">
+          Fitrana 2026 in Pakistan: Per-Person Rates and Family Totals
+        </h2>
+      </div>
+      <p className="text-slate-700 leading-relaxed text-xs sm:text-sm font-medium">
+        Sadqat-ul-Fitr (Fitrana) is paid once a year, before the Eid-ul-Fitr prayer, for yourself and every dependent in your household — including minor children. For Ramadan 2026 the minimum is Rs 300 per person on wheat (2 kg), a rate both Mufti Muneeb-ur-Rehman and the Council of Islamic Ideology (CII) announced. Those with greater means may pay on barley, dates or raisins (4 kg each) instead; the two announcements differ on those three because of market price and quality surveys, so the table below shows both side by side.
+      </p>
+      <p className="text-slate-700 leading-relaxed text-xs sm:text-sm font-medium">
+        Roman Urdu mein: Fitrana har sahib-e-istetaat Musalman par apni taraf se aur apne zer-e-kafalat afraad (bachon samet) ki taraf se Eid ki namaz se pehle ada karna wajib hai. Ramadan 2026 ke liye gandum (2 kg) ka kam az kam rate Rs 300 fi shakhs hai, jis par Mufti Muneeb-ur-Rehman aur Council of Islamic Ideology (CII) dono mutafiq hain. Jo log istetaat rakhte hain woh jau, khajoor ya kishmish (4 kg) ke hisaab se zyada raqam de sakte hain. Behtar hai ke Fitrana Ramadan ke aakhri ashray mein hi ada kar diya jaye taake mustahqeen Eid ki khushiyon mein shareek ho sakein.
+      </p>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+          <table className="w-full text-left border-collapse text-xs">
+            <caption className="text-left font-bold text-primary py-2.5 px-3 bg-surface border-b border-slate-200">
+              Fitrana 2026 Per-Person Rates by Staple
+            </caption>
+            <thead>
+              <tr className="bg-surface text-primary border-b border-slate-200">
+                <th className="py-2.5 px-3 font-bold">Staple</th>
+                <th className="py-2.5 px-3 font-bold text-right">Mufti Muneeb</th>
+                <th className="py-2.5 px-3 font-bold text-right">CII</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {stapleRows.map((stapleKey) => (
+                <tr key={stapleKey} className="hover:bg-slate-50/70">
+                  <td className="py-2 px-3 text-slate-700 font-medium">
+                    {fitranaRates2026.sources.muneeb.rates[stapleKey].name} ({fitranaRates2026.sources.muneeb.rates[stapleKey].weightDescription})
+                    {stapleKey === "wheat" ? " — consensus minimum" : ""}
+                  </td>
+                  <td className="py-2 px-3 text-right font-bold text-primary">
+                    {formatRupees(calculateFitrana(1, stapleKey, "muneeb").perPersonRate)}
+                  </td>
+                  <td className="py-2 px-3 text-right font-bold text-primary">
+                    {formatRupees(calculateFitrana(1, stapleKey, "cii").perPersonRate)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+          <table className="w-full text-left border-collapse text-xs">
+            <caption className="text-left font-bold text-primary py-2.5 px-3 bg-surface border-b border-slate-200">
+              Worked Examples: Total Fitrana by Family Size (Wheat, Rs 300 per Person)
+            </caption>
+            <thead>
+              <tr className="bg-surface text-primary border-b border-slate-200">
+                <th className="py-2.5 px-3 font-bold">Family Size</th>
+                <th className="py-2.5 px-3 font-bold text-right">Wheat Total</th>
+                <th className="py-2.5 px-3 font-bold text-right">Dates Total (Mufti Muneeb)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {exampleFamilySizes.map((size) => (
+                <tr key={size} className="hover:bg-slate-50/70">
+                  <td className="py-2 px-3 text-slate-700 font-medium">
+                    {size} {size === 1 ? "person" : "persons"}
+                  </td>
+                  <td className="py-2 px-3 text-right font-bold text-emerald-700">
+                    {formatRupees(calculateFitrana(size, "wheat", "muneeb").totalFitrana)}
+                  </td>
+                  <td className="py-2 px-3 text-right font-bold text-primary">
+                    {formatRupees(calculateFitrana(size, "dates", "muneeb").totalFitrana)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p className="text-slate-700 leading-relaxed text-xs sm:text-sm font-medium">
+        For example, a family of 5 pays 5 × Rs 300 = Rs 1,500 on the wheat minimum, or 5 × Rs 2,800 = Rs 14,000 if paying on dates at the Mufti Muneeb-ur-Rehman rate. Fitrana is separate from the 2.5% Zakat on cash, gold and savings, which you can work out with our{" "}
+        <Link href="/zakat-calculator" className="text-blue-700 font-semibold underline hover:text-blue-900">
+          Zakat calculator Pakistan
+        </Link>
+        , and from Ushr on crops, covered by the{" "}
+        <Link href="/ushr-calculator" className="text-blue-700 font-semibold underline hover:text-blue-900">
+          Ushr calculator
+        </Link>
+        . Hadith references and the full ruling are on our{" "}
+        <Link href="/methodology" className="text-blue-700 font-semibold underline hover:text-blue-900">
+          methodology page
+        </Link>
+        .
+      </p>
+    </section>
+  );
+
   return (
     <CalculatorShell
       content={content}
@@ -483,6 +582,7 @@ export default function FitranaCalculatorPage() {
       }
       explanationBox={explanationBox}
       breakdownTable={breakdownSection}
+      extraSection={fitranaGuideSection}
       printReport={<LazyPrintReport data={summaryData} language={lang} />}
     />
   );
