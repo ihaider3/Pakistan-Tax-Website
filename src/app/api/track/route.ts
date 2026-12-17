@@ -18,6 +18,7 @@ const VALID_CALCULATORS: CalculatorType[] = [
   "gst",
   "fitrana",
   "ushr",
+  "pta",
 ];
 
 export async function POST(request: NextRequest) {

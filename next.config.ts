@@ -141,11 +141,6 @@ const nextConfig: NextConfig = {
       destination: "/property-tax-calculator",
       permanent: true,
     },
-    {
-      source: "/pta-tax-calculator",
-      destination: "/",
-      permanent: true,
-    },
     ...[
       "/age-calculator",
       "/percentage-calculator",

@@ -3,8 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import nextConfig from "../../../next.config";
 
-describe("Prompt 92 — Permanent 308 redirects for capital-gains and PTA 404 URLs", () => {
-  it("defines exact permanent (308) redirects for /capital-gains-tax-calculator and /pta-tax-calculator", async () => {
+describe("Prompt 92 — Permanent 308 redirect for capital-gains 404 URL (PTA now live page)", () => {
+  it("defines permanent (308) redirect for /capital-gains-tax-calculator and removes /pta-tax-calculator redirect once page is live", async () => {
     expect(typeof nextConfig.redirects).toBe("function");
     const redirects = await nextConfig.redirects!();
 
@@ -14,9 +14,7 @@ describe("Prompt 92 — Permanent 308 redirects for capital-gains and PTA 404 UR
     expect(cgt?.permanent).toBe(true);
 
     const pta = redirects.find((r) => r.source === "/pta-tax-calculator");
-    expect(pta).toBeDefined();
-    expect(pta?.destination).toBe("/");
-    expect(pta?.permanent).toBe(true);
+    expect(pta).toBeUndefined();
   });
 
   it("keeps existing P54/P65/host redirects intact and avoids wildcard catch-alls without host constraint", async () => {
@@ -44,11 +42,11 @@ describe("Prompt 92 — Permanent 308 redirects for capital-gains and PTA 404 UR
     expect(unguardedWildcard).toBeUndefined();
   });
 
-  it("keeps sitemap.xml at exactly 12 URLs without redirected paths", () => {
+  it("keeps sitemap.xml at 13 URLs (including /pta-tax-calculator) without redirected paths", () => {
     const sitemap = fs.readFileSync(path.join(process.cwd(), "public/sitemap.xml"), "utf-8");
     const locs = sitemap.match(/<loc>.*?<\/loc>/g) ?? [];
-    expect(locs).toHaveLength(12);
+    expect(locs).toHaveLength(13);
     expect(sitemap).not.toContain("capital-gains-tax-calculator");
-    expect(sitemap).not.toContain("pta-tax-calculator");
+    expect(sitemap).toContain("pta-tax-calculator");
   });
 });

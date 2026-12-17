@@ -10,6 +10,7 @@ const PRECACHE_URLS = [
   "/gst-calculator",
   "/fitrana-calculator",
   "/ushr-calculator",
+  "/pta-tax-calculator",
   "/about",
   "/methodology",
   "/privacy-policy",

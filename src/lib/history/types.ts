@@ -1,4 +1,4 @@
-export type CalculatorId = "salary" | "zakat" | "property" | "gst" | "fitrana" | "ushr";
+export type CalculatorId = "salary" | "zakat" | "property" | "gst" | "fitrana" | "ushr" | "pta";
 
 export interface HistoryEntry<TInputs = Record<string, unknown>> {
   id: string;
@@ -17,6 +17,7 @@ export const HISTORY_STORAGE_KEYS: Record<CalculatorId, string> = {
   gst: "calc-history-gst",
   fitrana: "calc-history-fitrana",
   ushr: "calc-history-ushr",
+  pta: "calc-history-pta",
 };
 
 export const MAX_HISTORY_ENTRIES = 10;

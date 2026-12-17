@@ -21,6 +21,7 @@ function getCalculatorKey(slug: string): CalculatorType {
   if (slug.includes("gst")) return "gst";
   if (slug.includes("fitrana")) return "fitrana";
   if (slug.includes("ushr")) return "ushr";
+  if (slug.includes("pta")) return "pta";
   return "salary";
 }
 
@@ -31,6 +32,7 @@ const breadcrumbLabels: Record<string, string> = {
   "gst-calculator": "GST Calculator",
   "fitrana-calculator": "Fitrana Calculator",
   "ushr-calculator": "Ushr Calculator",
+  "pta-tax-calculator": "PTA Tax Calculator",
 };
 
 interface CalculatorShellProps {

@@ -47,6 +47,13 @@ const searchableTools: SearchItem[] = [
     description: "Calculate household Sadqat-ul-Fitr per person (Wheat Rs 300 consensus rate).",
     badge: "Ramadan 2026",
   },
+  {
+    title: "PTA Tax Calculator Pakistan",
+    href: "/pta-tax-calculator",
+    keywords: ["pta", "mobile", "phone", "iphone", "dirbs", "cnic", "passport", "psid", "customs", "imei"],
+    description: "Official FBR S.R.O. 1064 mobile phone PTA approval tax for CNIC & Passport.",
+    badge: "DIRBS 2026",
+  },
 ];
 
 /** Lazy-loaded search index & results dropdown triggered only on search interaction. */

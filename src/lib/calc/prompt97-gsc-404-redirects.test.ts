@@ -35,7 +35,6 @@ describe("Prompt 97 — Permanent 308 redirects for 8 GSC 404 URLs", () => {
       { source: "/property-calculator", destination: "/property-tax-calculator" },
       { source: "/income-tax-calculator", destination: "/salary-tax-calculator" },
       { source: "/capital-gains-tax-calculator", destination: "/property-tax-calculator" },
-      { source: "/pta-tax-calculator", destination: "/" },
     ];
     for (const p of preserved) {
       const match = redirects.find((r) => r.source === p.source);
@@ -52,10 +51,10 @@ describe("Prompt 97 — Permanent 308 redirects for 8 GSC 404 URLs", () => {
     expect(unguardedWildcard).toBeUndefined();
   });
 
-  it("keeps sitemap.xml at exactly 12 URLs without redirected paths", () => {
+  it("keeps sitemap.xml at 13 URLs without redirected paths", () => {
     const sitemap = fs.readFileSync(path.join(process.cwd(), "public/sitemap.xml"), "utf-8");
     const locs = sitemap.match(/<loc>.*?<\/loc>/g) ?? [];
-    expect(locs).toHaveLength(12);
+    expect(locs).toHaveLength(13);
     for (const source of HOMEPAGE_REDIRECT_SOURCES) {
       expect(sitemap).not.toContain(source);
     }

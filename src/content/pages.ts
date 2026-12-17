@@ -6,6 +6,7 @@ import { propertyPageContent } from "./calc/property";
 import { gstPageContent } from "./calc/gst";
 import { fitranaPageContent } from "./calc/fitrana";
 import { ushrPageContent } from "./calc/ushr";
+import { ptaPageContent } from "./calc/pta";
 
 export type { CalculatorPageContent, FaqItem };
 export { siteConfig };
@@ -17,4 +18,5 @@ export const calculatorPages: Record<string, CalculatorPageContent> = {
   gst: gstPageContent,
   fitrana: fitranaPageContent,
   ushr: ushrPageContent,
+  pta: ptaPageContent,
 };

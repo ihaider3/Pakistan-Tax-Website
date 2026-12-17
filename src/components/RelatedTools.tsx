@@ -79,6 +79,18 @@ const allTools = [
       </svg>
     ),
   },
+  {
+    slug: "pta-tax-calculator",
+    name: "PTA Tax Calculator",
+    badge: "Mobile 2026",
+    description: "Check mobile phone PTA DIRBS registration tax for CNIC (Filer/Non-Filer) & Passport.",
+    ctaLabel: "Calculate PTA Mobile Tax",
+    icon: (
+      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+      </svg>
+    ),
+  },
 ];
 
 export default function RelatedTools({ currentSlug, className = "" }: RelatedToolsProps) {

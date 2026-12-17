@@ -10,7 +10,7 @@ interface FeedbackModalProps {
 }
 
 type CategoryType = "problem" | "feedback" | "feature";
-type CalculatorType = "general" | "salary" | "zakat" | "property" | "gst" | "fitrana" | "ushr";
+type CalculatorType = "general" | "salary" | "zakat" | "property" | "gst" | "fitrana" | "ushr" | "pta";
 
 const CATEGORY_INFO = {
   problem: {
@@ -66,6 +66,7 @@ function getCalculatorFromPath(pathname: string): CalculatorType {
   if (pathname.includes("gst-calculator")) return "gst";
   if (pathname.includes("fitrana-calculator")) return "fitrana";
   if (pathname.includes("ushr-calculator")) return "ushr";
+  if (pathname.includes("pta-tax-calculator")) return "pta";
   return "general";
 }
 
@@ -403,6 +404,7 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
                   <option value="gst">GST Calculator (18%)</option>
                   <option value="fitrana">Fitrana Calculator</option>
                   <option value="ushr">Ushr Calculator</option>
+                  <option value="pta">PTA Tax Calculator</option>
                 </select>
               </div>
 

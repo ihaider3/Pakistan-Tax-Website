@@ -1,6 +1,6 @@
 export type DeviceType = "mobile" | "tablet" | "desktop";
 
-export type CalculatorType = "salary" | "zakat" | "property" | "gst" | "fitrana" | "ushr";
+export type CalculatorType = "salary" | "zakat" | "property" | "gst" | "fitrana" | "ushr" | "pta";
 
 export type AnalyticsRange = "7d" | "15d" | "30d" | "all" | "today";
 

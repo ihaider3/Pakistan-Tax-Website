@@ -9,6 +9,8 @@ import { PropertyTaxResult, PropertyTransactionType, FilerStatus } from "@/lib/c
 import { GstCalculationResult, GstMode } from "@/lib/calc/gst";
 import { FitranaCalculationResult } from "@/lib/calc/fitrana";
 import { UshrCalculationResult, UshrUnit, UshrIrrigationType } from "@/lib/calc/ushr";
+import { PtaTaxResult, PtaRegistrationRoute, PtaFilerStatus } from "@/lib/calc/pta";
+import { roundToPaisa } from "@/lib/calc/money";
 
 // =========================================================================
 // 1. SALARY TAX BUILDER
@@ -660,6 +662,105 @@ export function buildUshrSummaryData({
     finalValue,
     explanation,
     disclaimer: getCategoryDisclaimer("ushr", language),
+    generatedAt: getPKTFormattedTimestamp(),
+    domain: siteDomain,
+  };
+}
+
+// =========================================================================
+// 7. PTA MOBILE TAX BUILDER
+// =========================================================================
+export interface PtaSummaryInputs {
+  usdValue: number;
+  usdPkrRate: number;
+  route: PtaRegistrationRoute;
+  filerStatus: PtaFilerStatus;
+  result: PtaTaxResult;
+  language: "roman" | "en";
+}
+
+export function buildPtaSummaryData({
+  usdValue,
+  usdPkrRate,
+  route,
+  filerStatus,
+  result,
+  language,
+}: PtaSummaryInputs): SummaryData {
+  const isRoman = language === "roman";
+  const stPct = roundToPaisa(result.salesTaxRate * 100);
+  const routeDisplay =
+    route === "passport"
+      ? "Passport (Income Tax Exempt)"
+      : filerStatus === "filer"
+        ? "CNIC (Active Filer)"
+        : "CNIC (Non-Filer — 2× IT)";
+
+  const keyValues = [
+    {
+      label: isRoman ? "Customs Value (PKR)" : "Assessed Customs Value (PKR)",
+      value: formatRupees(result.customsValuePkr, { showPaisaIfDecimal: true }),
+    },
+    {
+      label: isRoman ? "Customs Duty" : "Customs Duty (Fifth Schedule)",
+      value: "Rs 0 (exempt)",
+    },
+    {
+      label: "Regulatory Duty (S.R.O. 1064)",
+      value: formatRupees(result.regulatoryDuty),
+    },
+    {
+      label: `Sales Tax (${stPct}%)`,
+      value: formatRupees(result.salesTax, { showPaisaIfDecimal: true }),
+    },
+    {
+      label: "Handset Levy",
+      value: formatRupees(result.handsetLevy),
+    },
+    {
+      label: "Income Tax",
+      value: formatRupees(result.incomeTax),
+    },
+  ];
+
+  const breakdown = [
+    { label: "Customs Duty (0% Fifth Schedule)", value: "Rs 0 (exempt)" },
+    { label: `Regulatory Duty (${result.slab.label})`, value: formatRupees(result.regulatoryDuty) },
+    {
+      label: `Sales Tax ${stPct}% on (${formatRupees(result.salesTaxBasePkr, { showPaisaIfDecimal: true })})`,
+      value: formatRupees(result.salesTax, { showPaisaIfDecimal: true }),
+    },
+    { label: "Mobile Handset Levy", value: formatRupees(result.handsetLevy) },
+    { label: `Income Tax (${routeDisplay})`, value: formatRupees(result.incomeTax) },
+  ];
+
+  const formula = `(${formatRupees(result.customsValuePkr, { showPaisaIfDecimal: true })} + ${formatRupees(result.regulatoryDuty)}) × ${stPct}% ST + RD ${formatRupees(result.regulatoryDuty)} + Levy ${formatRupees(result.handsetLevy)} + IT ${formatRupees(result.incomeTax)} = ${formatRupees(result.totalTax, { showPaisaIfDecimal: true })}`;
+
+  const explanation = isRoman
+    ? `FBR assessed qeemat $${usdValue.toLocaleString("en-US")} (rate Rs ${usdPkrRate}) par ${routeDisplay} ke mutabiq kul andazan PTA tax ${formatRupees(result.totalTax, { showPaisaIfDecimal: true })} banta hai. Final amount hamesha DIRBS ki PSID slip wala hota hai.`
+    : `Based on an FBR assessed value of $${usdValue.toLocaleString("en-US")} at Rs ${usdPkrRate}/USD via ${routeDisplay}, estimated total PTA tax is ${formatRupees(result.totalTax, { showPaisaIfDecimal: true })}. Final payable amount is always confirmed on your DIRBS PSID slip.`;
+
+  return {
+    calculatorKey: "pta",
+    title: "PTA Tax Calculator",
+    description:
+      "Estimate Pakistan PTA DIRBS mobile phone approval tax across CNIC (Filer/Non-Filer) and Passport routes.",
+    inputs: [
+      { label: isRoman ? "FBR Assessed Value" : "Phone Assessed Value", value: `USD ${usdValue.toLocaleString("en-US")}` },
+      { label: isRoman ? "Dollar Rate" : "USD / PKR Rate", value: `Rs ${usdPkrRate}` },
+      { label: isRoman ? "Registration Tareeqa" : "Registration Route", value: routeDisplay },
+    ],
+    keyValues,
+    breakdown,
+    rateLabel: isRoman ? "FBR Slab & Sales Tax" : "FBR Bracket & Sales Tax",
+    rateValue: `${result.slab.label} (${stPct}% ST)`,
+    formula,
+    finalLabel: "ESTIMATED TOTAL PTA TAX",
+    finalValue: formatRupees(result.totalTax, { showPaisaIfDecimal: true }),
+    explanation,
+    disclaimer: isRoman
+      ? "FBR tax phone ki apni assessed customs value par lagata hai, shop price par nahi. Final amount hamesha DIRBS ki PSID slip wala hota hai — ye calculator sirf estimate hai."
+      : "FBR calculates tax on its own assessed customs value of the phone, not the retail shop price. The final payable amount is always what appears on the official DIRBS PSID slip — this calculator provides an estimate only.",
     generatedAt: getPKTFormattedTimestamp(),
     domain: siteDomain,
   };

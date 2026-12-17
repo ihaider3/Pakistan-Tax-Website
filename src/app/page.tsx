@@ -293,6 +293,24 @@ const calculators = [
       </svg>
     ),
   },
+  {
+    title: "PTA Tax Calculator",
+    subtitle: "FBR S.R.O. 1064(I)/2026",
+    description: "Calculate mobile phone PTA DIRBS registration tax for CNIC (Filer/Non-Filer) and Passport with Regulatory Duty, Sales Tax & Handset Levy.",
+    href: "/pta-tax-calculator",
+    badge: "MOBILE TAX 2026",
+    badgeColor: "bg-sky-50 text-sky-950 border-sky-300",
+    dotColor: "bg-sky-600",
+    topGradient: "from-sky-600 via-blue-700 to-teal-600",
+    iconBg: "bg-gradient-to-br from-sky-700 via-primary to-[#0A335C] text-white shadow-sky-900/25",
+    features: ["CNIC & Passport", "Filer vs Non-Filer", "S.R.O. 1064 Slabs"],
+    buttonText: "Calculate PTA Tax",
+    icon: (
+      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+      </svg>
+    ),
+  },
 ];
 
 const mostSearched = [
@@ -302,6 +320,7 @@ const mostSearched = [
   { label: "GST 18%", href: "/gst-calculator" },
   { label: "Fitrana per person", href: "/fitrana-calculator" },
   { label: "Ushr on crops", href: "/ushr-calculator" },
+  { label: "PTA mobile tax", href: "/pta-tax-calculator" },
 ];
 
 export default async function HomePage() {
@@ -338,6 +357,11 @@ export default async function HomePage() {
       title: content.home_card_ushr_title || calculators[5].title,
       description: content.home_card_ushr_desc || calculators[5].description,
     },
+    {
+      ...calculators[6],
+      title: content.home_card_pta_title || calculators[6].title,
+      description: content.home_card_pta_desc || calculators[6].description,
+    },
   ];
 
   const cardContentKeys: Record<string, { titleKey: string; descKey: string }> = {
@@ -347,6 +371,7 @@ export default async function HomePage() {
     "/gst-calculator": { titleKey: "home_card_gst_title", descKey: "home_card_gst_desc" },
     "/fitrana-calculator": { titleKey: "home_card_fitrana_title", descKey: "home_card_fitrana_desc" },
     "/ushr-calculator": { titleKey: "home_card_ushr_title", descKey: "home_card_ushr_desc" },
+    "/pta-tax-calculator": { titleKey: "home_card_pta_title", descKey: "home_card_pta_desc" },
   };
 
   return (

@@ -1,6 +1,6 @@
 import { siteDomain } from "@/config/site";
 
-export type CalculatorKey = "salary" | "zakat" | "property" | "gst" | "fitrana" | "ushr";
+export type CalculatorKey = "salary" | "zakat" | "property" | "gst" | "fitrana" | "ushr" | "pta";
 
 export interface SummaryKeyValue {
   label: string;
@@ -64,7 +64,7 @@ export function getCategoryDisclaimer(
       : "This is guidance only — not a fatwa. Please consult a qualified Mufti for your personal situation.";
   }
 
-  // salary | property | gst
+  // salary | property | gst | pta
   return language === "roman"
     ? "Ye sirf rehnumai ke liye hai — tax ya qanooni mashwara nahi. Amal karne se pehle FBR ya kisi tax professional se tasdeeq karein."
     : "This is an estimate for guidance only — not tax or legal advice. Please verify with FBR or a qualified tax professional before acting.";

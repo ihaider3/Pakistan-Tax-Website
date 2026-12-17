@@ -35,6 +35,7 @@ export default function Header() {
     { name: "GST", href: "/gst-calculator" },
     { name: "Fitrana", href: "/fitrana-calculator" },
     { name: "Ushr", href: "/ushr-calculator" },
+    { name: "PTA Tax", href: "/pta-tax-calculator" },
   ];
 
   return (
@@ -115,7 +116,7 @@ export default function Header() {
                   prefetch={false}
                   onPointerEnter={() => router.prefetch(link.href)}
                   onTouchStart={() => router.prefetch(link.href)}
-                  className={`px-3 py-2 text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap ${
+                  className={`px-2.5 lg:px-3 py-2 text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap ${
                     isActive
                       ? "bg-primary text-white shadow-xs font-bold"
                       : "text-slate-700 hover:text-primary hover:bg-slate-100/90"

@@ -18,6 +18,7 @@ const CALCULATOR_TITLES: Record<CalculatorId, string> = {
   gst: "GST Calculator",
   fitrana: "Fitrana Calculator",
   ushr: "Ushr Calculator",
+  pta: "PTA Tax Calculator",
 };
 
 export function useCalculatorHistory<TInputs = Record<string, unknown>>(

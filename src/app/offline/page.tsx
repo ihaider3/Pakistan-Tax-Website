@@ -17,6 +17,7 @@ export default function OfflinePage() {
     { name: "GST Calculator (18%)", href: "/gst-calculator", badge: "Add / Remove" },
     { name: "Fitrana Calculator", href: "/fitrana-calculator", badge: "Eid 2026" },
     { name: "Ushr Calculator (Crops)", href: "/ushr-calculator", badge: "10% / 5% / 7.5%" },
+    { name: "PTA Tax Calculator", href: "/pta-tax-calculator", badge: "DIRBS 2026" },
   ];
 
   return (

@@ -7,7 +7,7 @@ import { addInMemorySubmission } from "@/lib/feedback/inMemoryStore";
 import { validateOrigin, validateImageMagicBytes } from "@/lib/security/apiSecurity";
 
 const VALID_CATEGORIES = new Set(["problem", "feedback", "feature"]);
-const VALID_CALCULATORS = new Set(["general", "salary", "zakat", "property", "gst", "fitrana"]);
+const VALID_CALCULATORS = new Set(["general", "salary", "zakat", "property", "gst", "fitrana", "ushr", "pta"]);
 const MAX_SCREENSHOT_BYTES = 2 * 1024 * 1024; // 2 MB
 const ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 

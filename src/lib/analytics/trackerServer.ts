@@ -133,6 +133,7 @@ export const CALCULATOR_TITLES: Record<CalculatorType, string> = {
   gst: "GST Calculator",
   fitrana: "Fitrana Calculator",
   ushr: "Ushr Calculator",
+  pta: "PTA Tax Calculator",
 };
 
 /**
@@ -402,6 +403,7 @@ export async function getAnalyticsMetrics(
     gst: { total: 0, last30d: 0 },
     fitrana: { total: 0, last30d: 0 },
     ushr: { total: 0, last30d: 0 },
+    pta: { total: 0, last30d: 0 },
   };
 
   const totalToolUsesCount = toolUses.length;
@@ -440,6 +442,7 @@ export async function getAnalyticsMetrics(
     "/gst-calculator",
     "/fitrana-calculator",
     "/ushr-calculator",
+    "/pta-tax-calculator",
     "/about",
     "/contact",
     "/methodology",

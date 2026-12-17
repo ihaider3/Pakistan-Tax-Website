@@ -33,7 +33,7 @@ describe("Prompt 67 — Homepage SEO with Trending Keywords & Regression Suite",
 
     expect(pageContent.toLowerCase()).not.toContain("zakat calculator on gold");
     expect(pageContent.toLowerCase()).not.toContain("24k gold rate");
-    expect(pageContent.toLowerCase()).not.toContain("pta tax");
+    expect(pageContent.toLowerCase()).toContain("pta tax calculator");
   });
 
   it("Tests 7, 8, 9 & 10: Trap regression math matches official formulas", () => {
