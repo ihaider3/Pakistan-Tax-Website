@@ -68,6 +68,11 @@ export const ptaPageContent: CalculatorPageContent = {
       answer:
         "No — smartphones and cellular mobile phones are exempt from standard Customs Duty (0%) under Serial No. 99/100 of the Fifth Schedule to the Customs Act 1969, so the Customs Duty line is Rs 0 in your PTA tax breakdown.",
     },
+    {
+      question: "How to check PTA tax on mobile?",
+      answer:
+        'Dial *#06# on your phone to see its 15-digit IMEI, then send that IMEI by SMS to 8484 — PTA replies with the phone\'s DIRBS status. You can also check the same IMEI free on PTA\'s DIRBS website (dirbs.pta.gov.pk) or in the official DVS app. If the reply says "Compliant", the phone is PTA approved and no tax is due. If it is not registered, use this calculator to estimate the tax, then register through DIRBS (dirbs.pta.gov.pk/drs or *8484#) — the final payable amount is always the one on the official DIRBS PSID slip.',
+    },
   ],
   source: "Federal Board of Revenue (FBR) / PTA DIRBS",
   sourceDocument:

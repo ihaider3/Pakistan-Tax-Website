@@ -492,6 +492,16 @@ export default function PtaTaxCalculatorPage() {
 
   const dynamicContent = {
     ...content,
+    faqs: content.faqs.map((faq) => {
+      if (lang === "roman" && faq.question === "How to check PTA tax on mobile?") {
+        return {
+          question: faq.question,
+          answer:
+            'Apne phone par *#06# dial karein, 15-digit IMEI nazar aye ga. Wo IMEI SMS karke 8484 par bhej dein — PTA jawab mein phone ki DIRBS status bata de ga. Yehi IMEI aap PTA ki DIRBS website (dirbs.pta.gov.pk) ya official DVS app par muft bhi check kar sakte hain. Agar jawab "Compliant" aye to phone PTA approved hai aur koi tax nahi dena. Agar registered nahi hai to is calculator se tax ka andaza lagayein, phir DIRBS (dirbs.pta.gov.pk/drs ya *8484#) se register karein — final payable amount hamesha official DIRBS PSID slip wala hota hai.',
+        };
+      }
+      return faq;
+    }),
     disclaimer:
       lang === "roman"
         ? "FBR tax phone ki apni assessed customs value par lagata hai, shop price par nahi. Final amount hamesha DIRBS ki PSID slip wala hota hai — ye calculator sirf estimate hai."

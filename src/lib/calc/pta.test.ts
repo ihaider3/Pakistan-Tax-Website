@@ -90,7 +90,17 @@ describe("PTA Tax Calculator (7th Tool) — Exact FBR S.R.O. 1064(I)/2026 Slabs 
     expect(sitemap).toContain("https://calculationhubs.com/pta-tax-calculator");
   });
 
-  it("verifies PTA metadata, 5 required FAQs, and 0% customs duty disclosure", () => {
+  it("verifies USD 300 at Rs 290/USD CNIC filer dynamically computes Rs 28,814", () => {
+    const res = calculatePtaTax(300, 290, "cnic", "filer");
+    expect(res.customsValuePkr).toBe(87000);
+    expect(res.regulatoryDuty).toBe(8800);
+    expect(res.salesTax).toBe(17244);
+    expect(res.handsetLevy).toBe(1800);
+    expect(res.incomeTax).toBe(970);
+    expect(res.totalTax).toBe(28814);
+  });
+
+  it("verifies PTA metadata, 6 required FAQs, and 0% customs duty disclosure", () => {
     expect(ptaPageContent.title).toBe(
       "PTA Tax Calculator Pakistan 2026-27 — Mobile Phone Tax | CalculationHub"
     );
@@ -103,6 +113,7 @@ describe("PTA Tax Calculator (7th Tool) — Exact FBR S.R.O. 1064(I)/2026 Slabs 
       "Do I pay PTA tax on passport or CNIC?",
       "Why is my DIRBS PSID amount different from this calculator?",
       "Is customs duty charged on smartphones in Pakistan?",
+      "How to check PTA tax on mobile?",
     ]);
   });
 });
