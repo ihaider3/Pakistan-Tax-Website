@@ -12,10 +12,14 @@ const HOMEPAGE_REDIRECT_SOURCES = [
   "/vehicle-loan-calculator",
   "/time-duration-calculator",
   "/compound-interest-calculator",
+  "/bmi-calculator",
+  "/mortgage-calculator",
+  "/emi-calculator",
+  "/sip-calculator",
 ];
 
-describe("Prompt 97 — Permanent 308 redirects for 8 GSC 404 URLs", () => {
-  it("defines exact permanent (308) redirects to / for all 8 URLs", async () => {
+describe("Prompt 97 — Permanent 308 redirects for 12 GSC 404 URLs", () => {
+  it("defines exact permanent (308) redirects to / for all 12 URLs", async () => {
     expect(typeof nextConfig.redirects).toBe("function");
     const redirects = await nextConfig.redirects!();
 

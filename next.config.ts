@@ -150,6 +150,10 @@ const nextConfig: NextConfig = {
       "/vehicle-loan-calculator",
       "/time-duration-calculator",
       "/compound-interest-calculator",
+      "/bmi-calculator",
+      "/mortgage-calculator",
+      "/emi-calculator",
+      "/sip-calculator",
     ].map((source) => ({
       source,
       destination: "/",
