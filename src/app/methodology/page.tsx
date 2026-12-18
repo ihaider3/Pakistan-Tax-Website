@@ -6,14 +6,14 @@ import MethodologyClient from "./MethodologyClient";
 export const metadata: Metadata = {
   title: "Pakistan Tax Slabs 2026-27 — Methodology | CalculationHub",
   description:
-    "Official statutory methodology and legal references for Pakistan salary tax, Zakat, 236C/236K property tax, GST, Fitrana and agricultural Ushr rules 2026-27.",
+    "Official statutory methodology and legal references for Pakistan salary tax, Zakat, 236C/236K property tax, GST, Fitrana, agricultural Ushr and PTA mobile tax rules 2026-27.",
   alternates: {
     canonical: `${siteUrl}/methodology`,
   },
   openGraph: {
     title: "Pakistan Tax Slabs 2026-27 — Methodology | CalculationHub",
     description:
-      "Official statutory methodology and legal references for Pakistan salary tax, Zakat, 236C/236K property tax, GST, Fitrana and agricultural Ushr rules 2026-27.",
+      "Official statutory methodology and legal references for Pakistan salary tax, Zakat, 236C/236K property tax, GST, Fitrana, agricultural Ushr and PTA mobile tax rules 2026-27.",
     url: `${siteUrl}/methodology`,
     type: "website",
     siteName: "CalculationHub",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Pakistan Tax Slabs 2026-27 — Methodology | CalculationHub",
     description:
-      "Official statutory methodology and legal references for Pakistan salary tax, Zakat, 236C/236K property tax, GST, Fitrana and agricultural Ushr rules 2026-27.",
+      "Official statutory methodology and legal references for Pakistan salary tax, Zakat, 236C/236K property tax, GST, Fitrana, agricultural Ushr and PTA mobile tax rules 2026-27.",
     images: ["/images/og-share-1200x630.png"],
   },
 };

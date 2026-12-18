@@ -8,6 +8,7 @@ import { propertyRates2026_27 } from "@/lib/rates/property-2026-27";
 import { gstRates } from "@/lib/rates/gst";
 import { zakatRates } from "@/lib/rates/zakat";
 import { fitranaRates2026 } from "@/lib/rates/fitrana-2026";
+import { ptaRates } from "@/lib/rates/pta";
 import { useExplanationLang } from "@/components/LanguageContext";
 import ExplanationLangToggle from "@/components/ExplanationLangToggle";
 import { AdsterraNativeBanner } from "@/components/AdsterraSlot";
@@ -28,7 +29,7 @@ export default function MethodologyClient() {
             Methodology &amp; Statutory Sources
           </h1>
           <p className="text-base text-appText-muted mt-2 leading-relaxed">
-            Learn how salary tax is calculated in Pakistan alongside statutory FBR references for Pakistan tax slabs 2026-27, Zakat Nisab, property laws (236C/236K), GST 18%, Fitrana, and agricultural Ushr.
+            Learn how salary tax is calculated in Pakistan alongside statutory FBR references for Pakistan tax slabs 2026-27, Zakat Nisab, property laws (236C/236K), GST 18%, Fitrana, agricultural Ushr, and PTA mobile phone tax (DIRBS).
           </p>
           <p className="text-xs font-semibold text-emerald-800 bg-emerald-50 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-200 mt-3">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
@@ -321,6 +322,75 @@ export default function MethodologyClient() {
             className="text-xs font-bold text-accent hover:underline block pt-1"
           >
             Try it: Ushr Calculator &rarr;
+          </Link>
+        </div>
+
+        {/* 7. PTA Tax Calculator */}
+        <div className="bg-white p-6 rounded-xl border border-appBorder shadow-xs space-y-3">
+          <div className="flex items-center justify-between border-b border-appBorder pb-2">
+            <h2 className="text-lg font-bold text-primary">7. PTA Tax Calculator (Mobile Phone DIRBS)</h2>
+            <span className="text-xs font-semibold text-accent">FBR S.R.O. 1064(I)/2026</span>
+          </div>
+          <div className="space-y-3 text-sm text-appText-muted">
+            {isRoman ? (
+              <>
+                <p>
+                  PTA tax bahir se aaye mobile phone ki DIRBS registration par lagta hai. FBR tax phone ki apni assessed customs value (USD) par lagata hai, Pakistan ki shop price par nahi — final amount hamesha DIRBS ki PSID slip wala hota hai, calculator sirf estimate deta hai.
+                </p>
+                <ul className="list-disc pl-5 space-y-1.5">
+                  <li>
+                    Customs Duty: <strong>0% (Rs 0 exempt)</strong> — Customs Act Fifth Schedule Serial 99/100
+                  </li>
+                  <li>
+                    Regulatory Duty (S.R.O. 1064(I)/2026): phone ki USD value ke 7 brackets mein Rs 240 (USD 30 tak) se Rs 17,600 (USD 500 se upar) tak
+                  </li>
+                  <li>
+                    Sales Tax: (Customs Value PKR + Regulatory Duty) par <strong>18%</strong> (USD 500 tak) ya <strong>25%</strong> (USD 500 se upar)
+                  </li>
+                  <li>
+                    Mobile Handset Levy: Rs 100 se Rs 16,000 (USD 700 se upar) tak
+                  </li>
+                  <li>
+                    Income Tax: CNIC Filer Rs 100 se Rs 11,500 tak, CNIC Non-Filer ke liye dugna, aur Passport registration par <strong>Rs 0</strong>
+                  </li>
+                  <li>
+                    Hawale: {ptaRates.metadata.sourceDocument}; figures verified {ptaRates.metadata.lastVerified}
+                  </li>
+                </ul>
+              </>
+            ) : (
+              <>
+                <p>
+                  PTA tax applies when an imported mobile phone is registered through DIRBS. FBR assesses the tax on its own customs-assessed USD value of the phone, not the local Pakistani shop price — the final payable amount is always the one on the official DIRBS PSID slip, and the calculator gives an estimate only.
+                </p>
+                <ul className="list-disc pl-5 space-y-1.5">
+                  <li>
+                    Customs Duty: <strong>0% (Rs 0 exempt)</strong> under Serial 99/100 of the Fifth Schedule to the Customs Act 1969
+                  </li>
+                  <li>
+                    Regulatory Duty (S.R.O. 1064(I)/2026): Rs 240 (up to USD 30) to Rs 17,600 (above USD 500) across 7 USD value brackets
+                  </li>
+                  <li>
+                    Sales Tax: <strong>18%</strong> up to USD 500, or <strong>25%</strong> above USD 500, charged on (Customs Value PKR + Regulatory Duty)
+                  </li>
+                  <li>
+                    Mobile Handset Levy: Rs 100 to Rs 16,000 (above USD 700)
+                  </li>
+                  <li>
+                    Income Tax: Rs 100 to Rs 11,500 for CNIC Filer, doubled for CNIC Non-Filer, and <strong>Rs 0</strong> on Passport registration
+                  </li>
+                  <li>
+                    Sources: {ptaRates.metadata.sourceDocument}; figures verified {ptaRates.metadata.lastVerified}
+                  </li>
+                </ul>
+              </>
+            )}
+          </div>
+          <Link
+            href="/pta-tax-calculator"
+            className="text-xs font-bold text-accent hover:underline block pt-1"
+          >
+            Open PTA Tax Calculator &rarr;
           </Link>
         </div>
       </div>
