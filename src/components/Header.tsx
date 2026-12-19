@@ -80,11 +80,10 @@ export default function Header() {
           Sticky on scroll across all pages. Modals (z-50/z-60) open above it.
          ========================================================================= */}
       <header
-        className={`sticky top-0 z-40 w-full print:hidden transition-shadow duration-200 border-b border-slate-200/80 py-2 sm:py-2.5 md:py-3 ${
-          scrolled
-            ? "bg-white/95 md:bg-white/85 md:backdrop-blur-md shadow-sm"
-            : "bg-white/95 md:bg-white/80 md:backdrop-blur-md shadow-xs"
-        }`}
+        className={`sticky top-0 z-40 w-full print:hidden transition-shadow duration-200 border-b border-slate-200/80 py-2 sm:py-2.5 md:py-3 ${scrolled
+          ? "bg-white/95 md:bg-white/85 md:backdrop-blur-md shadow-sm"
+          : "bg-white/95 md:bg-white/80 md:backdrop-blur-md shadow-xs"
+          }`}
       >
         <div className="max-w-[1150px] mx-auto px-3 sm:px-5 lg:px-6 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo & Name (Compact on mobile, standard on desktop) */}
@@ -113,13 +112,13 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  prefetch={false}
                   onPointerEnter={() => router.prefetch(link.href)}
                   onTouchStart={() => router.prefetch(link.href)}
-                  className={`px-2.5 lg:px-3 py-2 text-sm font-semibold rounded-lg transition-all duration-150 whitespace-nowrap touch-manipulation active:scale-95 ${
-                    isActive
-                      ? "bg-primary text-white shadow-xs font-bold"
-                      : "text-slate-700 hover:text-primary hover:bg-slate-100/90 active:bg-slate-200/80"
-                  }`}
+                  className={`px-2.5 lg:px-3 py-2 text-sm font-semibold rounded-lg transition-all duration-150 whitespace-nowrap touch-manipulation active:scale-95 ${isActive
+                    ? "bg-primary text-white shadow-xs font-bold"
+                    : "text-slate-700 hover:text-primary hover:bg-slate-100/90 active:bg-slate-200/80"
+                    }`}
                 >
                   {link.name}
                 </Link>

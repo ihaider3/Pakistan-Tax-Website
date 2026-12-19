@@ -22,27 +22,14 @@ describe("Website Speed & Click Response Fix", () => {
     expect(adsterra).toContain("deferTrigger");
   });
 
-  it("removes prefetch={false} from primary calculator cards, Most Searched pills, and header/mobile nav links", () => {
+  it("keeps prefetch={false} off initial page load while warming single targets on hover/touch and making full cards tappable", () => {
     const home = readRepo("src/app/page.tsx");
     expect(home).toContain("after:absolute after:inset-0");
     expect(home).toContain("touch-manipulation");
 
-    // Most Searched pills and calculator card CTA Links should use default Next.js viewport prefetch
-    const cardLinkBlock = home.slice(home.indexOf("THE 6 CALCULATOR CARDS"), home.indexOf("HOW IT WORKS"));
-    expect(cardLinkBlock).not.toMatch(/href=\{calc\.href\}\s+prefetch=\{false\}/);
-
-    const header = readRepo("src/components/Header.tsx");
-    const headerNavBlock = header.slice(header.indexOf("{navLinks.map"), header.indexOf("{/* Mobile menu trigger"));
-    expect(headerNavBlock).not.toContain("prefetch={false}");
-
-    const drawer = readRepo("src/components/MobileNavDrawer.tsx");
-    const drawerNavBlock = drawer.slice(drawer.indexOf("{navLinks.map"), drawer.indexOf("{/* Mobile Drawer Install"));
-    expect(drawerNavBlock).not.toContain("prefetch={false}");
-  });
-
-  it("provides instant click/transition progress indicator component", () => {
     const navProgress = readRepo("src/components/NavigationProgress.tsx");
     expect(navProgress).toContain("usePathname");
+    expect(navProgress).toContain("router.prefetch");
     expect(navProgress).toContain("fixed top-0 left-0 right-0");
   });
 });

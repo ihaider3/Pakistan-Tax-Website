@@ -31,6 +31,7 @@ export default function MobileNavDrawer({ navLinks, pathname, onClose }: MobileN
           <Link
             key={link.href}
             href={link.href}
+            prefetch={false}
             onTouchStart={() => router.prefetch(link.href)}
             onClick={onClose}
             className={`px-4 py-3 text-base font-semibold rounded-xl min-h-[44px] flex items-center justify-between transition-all duration-150 touch-manipulation active:scale-[0.98] ${

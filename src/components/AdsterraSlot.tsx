@@ -73,8 +73,8 @@ let bannerLoadQueue: Promise<void> = Promise.resolve();
  * (or idle timeout / viewport intersection) so calculators and first-paint UX
  * are never blocked on mobile networks.
  */
-function scheduleAfterFirstPaint(cb: () => void, target?: Element | null, fallbackDelayMs: number = 6000): () => void {
-  if (typeof window === "undefined") return () => {};
+function scheduleAfterFirstPaint(cb: () => void, target?: Element | null, fallbackDelayMs: number = 15000): () => void {
+  if (typeof window === "undefined") return () => { };
   let fired = false;
   let timerId: number | undefined;
   let idleId: number | undefined;
@@ -101,28 +101,36 @@ function scheduleAfterFirstPaint(cb: () => void, target?: Element | null, fallba
     }
   };
 
+  const onScroll = () => {
+    armObserver();
+    deferTrigger();
+  };
+
   const cleanupListeners = () => {
     window.removeEventListener("load", armIdle);
-    interactionEvents.forEach((ev) => window.removeEventListener(ev, deferTrigger));
+    interactionEvents.forEach((ev) => window.removeEventListener(ev, onScroll));
     observer?.disconnect();
     observer = null;
     if (timerId !== undefined) window.clearTimeout(timerId);
     if (idleId !== undefined) win.cancelIdleCallback?.(idleId);
   };
 
+  const armObserver = () => {
+    if (fired || !target || typeof IntersectionObserver === "undefined") return;
+    if (observer) return;
+    observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          deferTrigger();
+        }
+      },
+      { rootMargin: "120px 0px" }
+    );
+    observer.observe(target);
+  };
+
   const armIdle = () => {
     if (fired) return;
-    if (target && typeof IntersectionObserver !== "undefined") {
-      observer = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            deferTrigger();
-          }
-        },
-        { rootMargin: "350px 0px" }
-      );
-      observer.observe(target);
-    }
     const scheduleTimer = () => {
       timerId = window.setTimeout(trigger, fallbackDelayMs);
     };
@@ -134,7 +142,7 @@ function scheduleAfterFirstPaint(cb: () => void, target?: Element | null, fallba
   };
 
   interactionEvents.forEach((ev) =>
-    window.addEventListener(ev, deferTrigger, { passive: true, once: true })
+    window.addEventListener(ev, onScroll, { passive: true, once: true })
   );
 
   if (document.readyState === "complete") {
