@@ -14,10 +14,10 @@ describe("Permanent 308 redirect from /terms to /disclaimer", () => {
     expect(rule?.permanent).toBe(true);
   });
 
-  it("keeps sitemap.xml at 13 URLs without /terms", () => {
+  it("keeps sitemap.xml at 15 URLs without /terms", () => {
     const sitemap = fs.readFileSync(path.join(process.cwd(), "public/sitemap.xml"), "utf-8");
     const locs = sitemap.match(/<loc>.*?<\/loc>/g) ?? [];
-    expect(locs).toHaveLength(13);
+    expect(locs).toHaveLength(15);
     expect(sitemap).not.toContain("/terms");
   });
 });

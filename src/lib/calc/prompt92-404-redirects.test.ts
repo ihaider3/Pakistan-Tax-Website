@@ -42,10 +42,10 @@ describe("Prompt 92 — Permanent 308 redirect for capital-gains 404 URL (PTA no
     expect(unguardedWildcard).toBeUndefined();
   });
 
-  it("keeps sitemap.xml at 13 URLs (including /pta-tax-calculator) without redirected paths", () => {
+  it("keeps sitemap.xml at 15 URLs (including /pta-tax-calculator) without redirected paths", () => {
     const sitemap = fs.readFileSync(path.join(process.cwd(), "public/sitemap.xml"), "utf-8");
     const locs = sitemap.match(/<loc>.*?<\/loc>/g) ?? [];
-    expect(locs).toHaveLength(13);
+    expect(locs).toHaveLength(15);
     expect(sitemap).not.toContain("capital-gains-tax-calculator");
     expect(sitemap).toContain("pta-tax-calculator");
   });

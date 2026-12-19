@@ -40,6 +40,7 @@ export default function Footer({
   const legalLinks = [
     { name: "About Us & Mission", href: "/about" },
     { name: "Methodology & Statutory Sources", href: "/methodology" },
+    { name: "Tax & Zakat Guides", href: "/guides" },
     { name: "100% Privacy Policy", href: "/privacy-policy" },
     { name: "Legal & Religious Disclaimer", href: "/disclaimer" },
     { name: "Contact & Bug Reports", href: "/contact" },
