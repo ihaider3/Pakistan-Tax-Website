@@ -24,8 +24,9 @@ describe("Website Speed & Click Response Fix", () => {
 
   it("keeps prefetch={false} off initial page load while warming single targets on hover/touch and making full cards tappable", () => {
     const home = readRepo("src/app/page.tsx");
-    expect(home).toContain("after:absolute after:inset-0");
+    expect(home).toContain("href={calc.href}");
     expect(home).toContain("touch-manipulation");
+    expect(home).not.toContain("after:inset-0");
 
     const navProgress = readRepo("src/components/NavigationProgress.tsx");
     expect(navProgress).toContain("usePathname");
