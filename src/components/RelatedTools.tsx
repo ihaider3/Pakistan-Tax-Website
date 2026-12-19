@@ -112,7 +112,7 @@ export default function RelatedTools({ currentSlug, className = "" }: RelatedToo
           <Link
             key={tool.slug}
             href={`/${tool.slug}`}
-            className="group p-4 md:p-5 bg-white rounded-2xl border border-slate-200/90 hover:border-accent/50 shadow-[0_4px_16px_-2px_rgba(11,42,74,0.04)] hover:shadow-[0_15px_30px_-5px_rgba(11,42,74,0.12)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
+            className="group p-4 md:p-5 bg-white rounded-2xl border border-slate-200/90 hover:border-accent/50 active:scale-[0.985] active:border-accent shadow-[0_4px_16px_-2px_rgba(11,42,74,0.04)] hover:shadow-[0_15px_30px_-5px_rgba(11,42,74,0.12)] hover:-translate-y-1.5 transition-all duration-200 flex flex-col justify-between touch-manipulation"
           >
             <div>
               <div className="flex items-center justify-between mb-2.5 md:mb-3.5">

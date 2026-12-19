@@ -31,13 +31,12 @@ export default function MobileNavDrawer({ navLinks, pathname, onClose }: MobileN
           <Link
             key={link.href}
             href={link.href}
-            prefetch={false}
             onTouchStart={() => router.prefetch(link.href)}
             onClick={onClose}
-            className={`px-4 py-3 text-base font-semibold rounded-xl min-h-[44px] flex items-center justify-between transition-all ${
+            className={`px-4 py-3 text-base font-semibold rounded-xl min-h-[44px] flex items-center justify-between transition-all duration-150 touch-manipulation active:scale-[0.98] ${
               isActive
                 ? "bg-primary text-white shadow-md shadow-primary/20 font-bold"
-                : "text-slate-800 hover:bg-slate-100 hover:text-primary"
+                : "text-slate-800 hover:bg-slate-100 hover:text-primary active:bg-slate-200/80"
             }`}
           >
             <span>{link.name}</span>

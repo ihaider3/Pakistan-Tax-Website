@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useRef, useMemo, useCallback } from "react";
 
 interface SiteContentContextValue {
   content: Record<string, string>;
@@ -20,8 +20,13 @@ export function SiteContentProvider({
   children: React.ReactNode;
 }) {
   const [content, setContent] = useState<Record<string, string>>(initialContent || {});
+  const initialMountRef = useRef(true);
 
   useEffect(() => {
+    if (initialMountRef.current) {
+      initialMountRef.current = false;
+      return;
+    }
     setContent(initialContent || {});
   }, [initialContent]);
 
@@ -40,15 +45,20 @@ export function SiteContentProvider({
     return () => window.removeEventListener("message", handleMessage);
   }, []);
 
-  const getContent = (key: string, fallback = ""): string => {
-    if (content[key] !== undefined && content[key] !== "") {
-      return content[key];
-    }
-    return fallback;
-  };
+  const getContent = useCallback(
+    (key: string, fallback = ""): string => {
+      if (content[key] !== undefined && content[key] !== "") {
+        return content[key];
+      }
+      return fallback;
+    },
+    [content]
+  );
+
+  const value = useMemo(() => ({ content, getContent }), [content, getContent]);
 
   return (
-    <SiteContentContext.Provider value={{ content, getContent }}>
+    <SiteContentContext.Provider value={value}>
       {children}
     </SiteContentContext.Provider>
   );

@@ -113,13 +113,12 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  prefetch={false}
                   onPointerEnter={() => router.prefetch(link.href)}
                   onTouchStart={() => router.prefetch(link.href)}
-                  className={`px-2.5 lg:px-3 py-2 text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap ${
+                  className={`px-2.5 lg:px-3 py-2 text-sm font-semibold rounded-lg transition-all duration-150 whitespace-nowrap touch-manipulation active:scale-95 ${
                     isActive
                       ? "bg-primary text-white shadow-xs font-bold"
-                      : "text-slate-700 hover:text-primary hover:bg-slate-100/90"
+                      : "text-slate-700 hover:text-primary hover:bg-slate-100/90 active:bg-slate-200/80"
                   }`}
                 >
                   {link.name}
@@ -138,7 +137,7 @@ export default function Header() {
               }}
               onPointerEnter={preloadMobileDrawer}
               onTouchStart={preloadMobileDrawer}
-              className="p-1.5 sm:p-2 min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl bg-slate-100/90 text-primary hover:bg-slate-200 focus:outline-hidden focus:ring-2 focus:ring-accent transition-colors shadow-2xs border border-slate-200/80 cursor-pointer"
+              className="p-1.5 sm:p-2 min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl bg-slate-100/90 text-primary hover:bg-slate-200 active:scale-95 active:bg-slate-200 focus:outline-hidden focus:ring-2 focus:ring-accent transition-all duration-150 shadow-2xs border border-slate-200/80 cursor-pointer touch-manipulation"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >

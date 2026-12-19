@@ -83,7 +83,7 @@ function scheduleAfterFirstPaint(cb: () => void, target?: Element | null, fallba
     requestIdleCallback?: (fn: () => void, opts?: { timeout: number }) => number;
     cancelIdleCallback?: (id: number) => void;
   };
-  const interactionEvents = ["pointerdown", "touchstart", "keydown", "scroll"] as const;
+  const interactionEvents = ["scroll"] as const;
 
   const trigger = () => {
     if (fired) return;
@@ -92,9 +92,18 @@ function scheduleAfterFirstPaint(cb: () => void, target?: Element | null, fallba
     cb();
   };
 
+  const deferTrigger = () => {
+    if (fired) return;
+    if (typeof win.requestIdleCallback === "function") {
+      idleId = win.requestIdleCallback(trigger, { timeout: 1500 });
+    } else {
+      timerId = window.setTimeout(trigger, 120);
+    }
+  };
+
   const cleanupListeners = () => {
     window.removeEventListener("load", armIdle);
-    interactionEvents.forEach((ev) => window.removeEventListener(ev, trigger));
+    interactionEvents.forEach((ev) => window.removeEventListener(ev, deferTrigger));
     observer?.disconnect();
     observer = null;
     if (timerId !== undefined) window.clearTimeout(timerId);
@@ -107,7 +116,7 @@ function scheduleAfterFirstPaint(cb: () => void, target?: Element | null, fallba
       observer = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
-            window.requestAnimationFrame(trigger);
+            deferTrigger();
           }
         },
         { rootMargin: "350px 0px" }
@@ -125,7 +134,7 @@ function scheduleAfterFirstPaint(cb: () => void, target?: Element | null, fallba
   };
 
   interactionEvents.forEach((ev) =>
-    window.addEventListener(ev, trigger, { passive: true, once: true })
+    window.addEventListener(ev, deferTrigger, { passive: true, once: true })
   );
 
   if (document.readyState === "complete") {

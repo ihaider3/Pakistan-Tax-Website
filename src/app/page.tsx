@@ -439,8 +439,7 @@ export default async function HomePage() {
                 <Link
                   key={idx}
                   href={item.href}
-                  prefetch={false}
-                  className="px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-xl bg-white border border-slate-200/90 text-primary hover:border-accent hover:text-accent hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 font-bold shadow-xs"
+                  className="px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-xl bg-white border border-slate-200/90 text-primary hover:border-accent hover:text-accent hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] active:bg-slate-50 touch-manipulation transition-all duration-150 font-bold shadow-xs"
                 >
                   {item.label}
                 </Link>
@@ -531,7 +530,7 @@ export default async function HomePage() {
           {dynamicCalculators.map((calc, idx) => (
             <div
               key={idx}
-              className="group relative bg-white rounded-2xl md:rounded-3xl border-2 border-slate-200/90 hover:border-accent/60 p-4 md:p-7 shadow-sm md:shadow-[0_12px_32px_-6px_rgba(11,42,74,0.08),0_4px_16px_rgba(0,0,0,0.02)] md:hover:shadow-[0_28px_60px_-12px_rgba(11,42,74,0.22),0_0_35px_rgba(15,118,110,0.18)] md:hover:-translate-y-2 transition-colors md:transition-all duration-200 md:duration-300 ease-out flex flex-col justify-between overflow-hidden"
+              className="group relative bg-white rounded-2xl md:rounded-3xl border-2 border-slate-200/90 hover:border-accent/60 active:scale-[0.985] active:border-accent p-4 md:p-7 shadow-sm md:shadow-[0_12px_32px_-6px_rgba(11,42,74,0.08),0_4px_16px_rgba(0,0,0,0.02)] md:hover:shadow-[0_28px_60px_-12px_rgba(11,42,74,0.22),0_0_35px_rgba(15,118,110,0.18)] md:hover:-translate-y-2 transition-all duration-150 md:duration-300 ease-out flex flex-col justify-between overflow-hidden touch-manipulation"
             >
               {/* Permanent Sleek Top Accent Gradient Line with Vibrant Glow on Hover */}
               <div
@@ -596,8 +595,7 @@ export default async function HomePage() {
               <div className="pt-3 mt-3 md:pt-6 border-t-2 border-slate-100 md:mt-6">
                 <Link
                   href={calc.href}
-                  prefetch={false}
-                  className="w-full min-h-[44px] md:min-h-[48px] py-2.5 px-3.5 md:py-3 md:px-4 rounded-xl bg-gradient-to-r from-primary via-[#0E355D] to-primary group-hover:from-accent group-hover:via-teal-600 group-hover:to-accent text-white font-extrabold text-sm transition-all duration-300 flex items-center justify-between shadow-md shadow-primary/20 group-hover:shadow-xl group-hover:shadow-accent/25"
+                  className="w-full min-h-[44px] md:min-h-[48px] py-2.5 px-3.5 md:py-3 md:px-4 rounded-xl bg-gradient-to-r from-primary via-[#0E355D] to-primary group-hover:from-accent group-hover:via-teal-600 group-hover:to-accent active:scale-[0.98] text-white font-extrabold text-sm transition-all duration-200 flex items-center justify-between shadow-md shadow-primary/20 group-hover:shadow-xl group-hover:shadow-accent/25 touch-manipulation after:absolute after:inset-0 after:z-10"
                 >
                   <span className="tracking-tight">{calc.buttonText}</span>
                   <span className="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center font-black group-hover:translate-x-1 group-hover:bg-white group-hover:text-accent transition-all duration-300">

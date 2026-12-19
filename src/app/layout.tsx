@@ -12,6 +12,7 @@ import { SiteContentProvider } from "@/components/SiteContentContext";
 import { PwaProvider } from "@/components/PwaInstallPrompt";
 import { getSiteContentOverrides } from "@/lib/content/contentServer";
 import DeferredSpeedInsights from "@/components/DeferredSpeedInsights";
+import NavigationProgress from "@/components/NavigationProgress";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -124,7 +125,7 @@ export default async function RootLayout({
           id="meta-pixel-and-ads"
           strategy="lazyOnload"
           dangerouslySetInnerHTML={{
-            __html: `!function(f,n){if(!f.fbq){n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}fbq('init', '1774525983843690');fbq('track', 'PageView');var loaded=false,tid;function load3p(){if(loaded)return;loaded=true;if(tid)clearTimeout(tid);['pointerdown','touchstart','keydown','scroll'].forEach(function(ev){window.removeEventListener(ev,load3p)});var b=document,t=b.createElement('script');t.async=true;t.src='https://connect.facebook.net/en_US/fbevents.js';b.head.appendChild(t);var a=b.createElement('script');a.async=true;a.crossOrigin='anonymous';a.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9434774796732008';b.head.appendChild(a);}['pointerdown','touchstart','keydown','scroll'].forEach(function(ev){window.addEventListener(ev,load3p,{passive:true,once:true})});function arm(){tid=setTimeout(load3p,9500);}if(document.readyState==='complete'){arm();}else{window.addEventListener('load',arm,{once:true});}}(window);`,
+            __html: `!function(f,n){if(!f.fbq){n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}fbq('init', '1774525983843690');fbq('track', 'PageView');var loaded=false,tid;function inject3p(){if(loaded)return;loaded=true;if(tid)clearTimeout(tid);window.removeEventListener('scroll',onScroll);var b=document;var a=b.createElement('script');a.async=true;a.crossOrigin='anonymous';a.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9434774796732008';b.head.appendChild(a);setTimeout(function(){var t=b.createElement('script');t.async=true;t.src='https://connect.facebook.net/en_US/fbevents.js';b.head.appendChild(t);},450);}function load3p(){if(loaded)return;if(typeof window.requestIdleCallback==='function'){window.requestIdleCallback(inject3p,{timeout:1500});}else{setTimeout(inject3p,120);}}function onScroll(){window.removeEventListener('scroll',onScroll);load3p();}window.addEventListener('scroll',onScroll,{passive:true,once:true});function arm(){tid=setTimeout(load3p,8500);}if(document.readyState==='complete'){arm();}else{window.addEventListener('load',arm,{once:true});}}(window);`,
           }}
         />
         <noscript
@@ -135,6 +136,7 @@ export default async function RootLayout({
         <SiteContentProvider initialContent={initialContent}>
           <LanguageProvider>
             <PwaProvider>
+              <NavigationProgress />
               <AnalyticsTracker />
               <Header />
               <main className="flex-1">{children}</main>
