@@ -55,10 +55,10 @@ describe("Prompt 97 — Permanent 308 redirects for 12 GSC 404 URLs", () => {
     expect(unguardedWildcard).toBeUndefined();
   });
 
-  it("keeps sitemap.xml at 13 URLs without redirected paths", () => {
+  it("keeps sitemap.xml at 15 URLs without redirected paths", () => {
     const sitemap = fs.readFileSync(path.join(process.cwd(), "public/sitemap.xml"), "utf-8");
     const locs = sitemap.match(/<loc>.*?<\/loc>/g) ?? [];
-    expect(locs).toHaveLength(13);
+    expect(locs).toHaveLength(15);
     for (const source of HOMEPAGE_REDIRECT_SOURCES) {
       expect(sitemap).not.toContain(source);
     }

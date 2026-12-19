@@ -76,7 +76,7 @@ describe("PTA Tax Calculator (7th Tool) — Exact FBR S.R.O. 1064(I)/2026 Slabs 
     expect(calculateGst(100000, "remove", 18).gstAmount).toBe(15254.24);
   });
 
-  it("removes /pta-tax-calculator 308 redirect, keeps other redirects intact, and adds URL to sitemap (13 URLs)", async () => {
+  it("removes /pta-tax-calculator 308 redirect, keeps other redirects intact, and adds URL to sitemap (15 URLs)", async () => {
     const redirects = await nextConfig.redirects!();
     expect(redirects.find((r) => r.source === "/pta-tax-calculator")).toBeUndefined();
     expect(redirects.find((r) => r.source === "/capital-gains-tax-calculator")?.destination).toBe(
@@ -86,7 +86,7 @@ describe("PTA Tax Calculator (7th Tool) — Exact FBR S.R.O. 1064(I)/2026 Slabs 
 
     const sitemap = fs.readFileSync(path.join(process.cwd(), "public/sitemap.xml"), "utf-8");
     const locs = sitemap.match(/<loc>.*?<\/loc>/g) ?? [];
-    expect(locs).toHaveLength(13);
+    expect(locs).toHaveLength(15);
     expect(sitemap).toContain("https://calculationhubs.com/pta-tax-calculator");
   });
 
