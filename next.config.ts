@@ -141,6 +141,26 @@ const nextConfig: NextConfig = {
       destination: "/property-tax-calculator",
       permanent: true,
     },
+    {
+      source: "/guides/salary-tax-guide-pakistan",
+      destination: "/guides/how-to-calculate-salary-tax-pakistan-2026-27",
+      permanent: true,
+    },
+    {
+      source: "/guides/zakat-guide-pakistan",
+      destination: "/zakat-calculator",
+      permanent: true,
+    },
+    {
+      source: "/guides/property-tax-guide-pakistan",
+      destination: "/property-tax-calculator",
+      permanent: true,
+    },
+    {
+      source: "/guides/gst-guide-pakistan",
+      destination: "/gst-calculator",
+      permanent: true,
+    },
     ...[
       "/age-calculator",
       "/percentage-calculator",
