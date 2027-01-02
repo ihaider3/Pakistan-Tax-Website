@@ -196,6 +196,41 @@ const nextConfig: NextConfig = {
       destination: "/gst-calculator",
       permanent: true,
     },
+    {
+      source: "/calculators/salary-tax-calculator",
+      destination: "/salary-tax-calculator",
+      permanent: true,
+    },
+    {
+      source: "/calculators/zakat-calculator",
+      destination: "/zakat-calculator",
+      permanent: true,
+    },
+    {
+      source: "/calculators/property-tax-calculator",
+      destination: "/property-tax-calculator",
+      permanent: true,
+    },
+    {
+      source: "/calculators/gst-calculator",
+      destination: "/gst-calculator",
+      permanent: true,
+    },
+    {
+      source: "/calculators/fitrana-calculator",
+      destination: "/fitrana-calculator",
+      permanent: true,
+    },
+    {
+      source: "/calculators/ushr-calculator",
+      destination: "/ushr-calculator",
+      permanent: true,
+    },
+    {
+      source: "/calculators/pta-tax-calculator",
+      destination: "/pta-tax-calculator",
+      permanent: true,
+    },
     ...[
       "/age-calculator",
       "/percentage-calculator",
