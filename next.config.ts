@@ -176,6 +176,11 @@ const nextConfig: NextConfig = {
       destination: "/pta-tax-calculator",
       permanent: true,
     },
+    {
+      source: "/guides/how-to-calculate-zakat-on-gold-pakistan",
+      destination: "/zakat-calculator",
+      permanent: true,
+    },
     ...[
       "/age-calculator",
       "/percentage-calculator",
