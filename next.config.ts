@@ -161,6 +161,21 @@ const nextConfig: NextConfig = {
       destination: "/gst-calculator",
       permanent: true,
     },
+    {
+      source: "/guides/how-to-calculate-zakat-on-gold",
+      destination: "/zakat-calculator",
+      permanent: true,
+    },
+    {
+      source: "/guides/how-to-calculate-salary-tax-pakistan",
+      destination: "/guides/how-to-calculate-salary-tax-pakistan-2026-27",
+      permanent: true,
+    },
+    {
+      source: "/ptatax-calculator",
+      destination: "/pta-tax-calculator",
+      permanent: true,
+    },
     ...[
       "/age-calculator",
       "/percentage-calculator",
