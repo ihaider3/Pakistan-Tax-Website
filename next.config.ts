@@ -186,6 +186,16 @@ const nextConfig: NextConfig = {
       destination: "/gst-calculator",
       permanent: true,
     },
+    {
+      source: "/guides/how-to-calculate-property-tax-pakistan",
+      destination: "/property-tax-calculator",
+      permanent: true,
+    },
+    {
+      source: "/guides/how-to-calculate-gst-in-pakistan",
+      destination: "/gst-calculator",
+      permanent: true,
+    },
     ...[
       "/age-calculator",
       "/percentage-calculator",
