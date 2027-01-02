@@ -113,7 +113,7 @@ describe("PTA Tax Calculator (7th Tool) — Exact FBR S.R.O. 1064(I)/2026 Slabs 
       "Do I pay PTA tax on passport or CNIC?",
       "Why is my DIRBS PSID amount different from this calculator?",
       "Is customs duty charged on smartphones in Pakistan?",
-      "How to check PTA tax on mobile?",
+      "How to check PTA tax on mobile? (PTA tax check online)",
     ]);
   });
 });

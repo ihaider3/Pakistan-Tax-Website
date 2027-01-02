@@ -493,11 +493,11 @@ export default function PtaTaxCalculatorPage() {
   const dynamicContent = {
     ...content,
     faqs: content.faqs.map((faq) => {
-      if (lang === "roman" && faq.question === "How to check PTA tax on mobile?") {
+      if (lang === "roman" && faq.question === "How to check PTA tax on mobile? (PTA tax check online)") {
         return {
           question: faq.question,
           answer:
-            'Apne phone par *#06# dial karein, 15-digit IMEI nazar aye ga. Wo IMEI SMS karke 8484 par bhej dein — PTA jawab mein phone ki DIRBS status bata de ga. Yehi IMEI aap PTA ki DIRBS website (dirbs.pta.gov.pk) ya official DVS app par muft bhi check kar sakte hain. Agar jawab "Compliant" aye to phone PTA approved hai aur koi tax nahi dena. Agar registered nahi hai to is calculator se tax ka andaza lagayein, phir DIRBS (dirbs.pta.gov.pk/drs ya *8484#) se register karein — final payable amount hamesha official DIRBS PSID slip wala hota hai.',
+            'PTA tax check online ke liye pehle is calculator se tax ka andaza lagayein, phir aakhri wajib-ul-ada raqam PTA ke DIRBS system (dirbs.pta.gov.pk), *8484# dial kar ke, ya apna IMEI 8484 par SMS kar ke confirm karein — DIRBS PSID slip wali raqam hi final hoti hai. Apne phone par *#06# dial karein, 15-digit IMEI nazar aye ga. Wo IMEI SMS karke 8484 par bhej dein — PTA jawab mein phone ki DIRBS status bata de ga. Yehi IMEI aap PTA ki DIRBS website (dirbs.pta.gov.pk) ya official DVS app par muft bhi check kar sakte hain. Agar jawab "Compliant" aye to phone PTA approved hai aur koi tax nahi dena. Agar registered nahi hai to is calculator se tax ka andaza lagayein, phir DIRBS (dirbs.pta.gov.pk/drs ya *8484#) se register karein — final payable amount hamesha official DIRBS PSID slip wala hota hai.',
         };
       }
       return faq;
