@@ -231,6 +231,16 @@ const nextConfig: NextConfig = {
       destination: "/pta-tax-calculator",
       permanent: true,
     },
+    {
+      source: "/agriculture-tax-calculator",
+      destination: "/ushr-calculator",
+      permanent: true,
+    },
+    {
+      source: "/salary-income-tax-calculator",
+      destination: "/salary-tax-calculator",
+      permanent: true,
+    },
     ...[
       "/age-calculator",
       "/percentage-calculator",
